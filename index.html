@@ -1,1 +1,730 @@
-<h1>Test</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAIT — AI Business Consulting &amp; Agentic Software Development</title>
+<meta name="description" content="BAIT: AI business consulting, agentic software development and AI-backed rapid prototyping, grounded in two decades of banking and IT engineering experience.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070b14'/%3E%3Ccircle cx='9' cy='16' r='2.6' fill='%237c9eff'/%3E%3Ccircle cx='23' cy='9' r='2.6' fill='%2322d3c6'/%3E%3Ccircle cx='23' cy='23' r='2.6' fill='%2322d3c6'/%3E%3Cpath d='M9 16 23 9M9 16 23 23' stroke='%237c9eff' stroke-width='1.4' opacity='.8'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#070b14;
+    --bg-alt:#0b1120;
+    --surface:#0e1526;
+    --surface-2:#111a2f;
+    --border:rgba(255,255,255,.09);
+    --text:#eef1f7;
+    --muted:#94a1bd;
+    --muted-2:#6b7794;
+    --accent:#7c9eff;
+    --accent-2:#22d3c6;
+    --gradient:linear-gradient(135deg,var(--accent),var(--accent-2));
+    --radius:16px;
+    --shadow:0 20px 60px -20px rgba(0,0,0,.6);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background:
+      radial-gradient(700px 500px at 85% -10%, rgba(124,158,255,.18), transparent 60%),
+      radial-gradient(600px 400px at -10% 20%, rgba(34,211,198,.12), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+  img,svg{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  section{position:relative;z-index:1;}
+  h1,h2,h3,h4{margin:0 0 .5em;font-weight:800;letter-spacing:-.02em;line-height:1.15;}
+  p{margin:0 0 1em;color:var(--muted);}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent-2);margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:18px;height:2px;background:var(--gradient);border-radius:2px;}
+  .grad-text{
+    background:var(--gradient);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 24px;border-radius:999px;font-weight:700;font-size:.95rem;
+    text-decoration:none;cursor:pointer;border:1px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+    font-family:inherit;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--gradient);color:#04101a;box-shadow:0 10px 30px -10px rgba(124,158,255,.55);}
+  .btn-primary:hover{box-shadow:0 14px 36px -10px rgba(124,158,255,.75);transform:translateY(-1px);}
+  .btn-ghost{background:transparent;border-color:var(--border);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+  .btn-block{width:100%;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,11,20,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:-.01em;color:var(--text);}
+  .logo .ai{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .nav-links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0;}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:600;transition:color .15s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-right{display:flex;align-items:center;gap:16px;}
+  .lang-toggle{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;}
+  .lang-toggle button{
+    background:transparent;border:none;color:var(--muted-2);font-weight:700;font-size:.78rem;
+    padding:6px 11px;cursor:pointer;font-family:inherit;letter-spacing:.03em;
+  }
+  .lang-toggle button.active{background:var(--gradient);color:#04101a;}
+  .burger{display:none;background:none;border:1px solid var(--border);border-radius:10px;padding:8px 10px;cursor:pointer;}
+  .burger span{display:block;width:18px;height:2px;background:var(--text);margin:4px 0;border-radius:2px;}
+  .mobile-panel{display:none;}
+
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .nav-right .btn-primary.desktop-only{display:none;}
+    .burger{display:block;}
+    .mobile-panel{
+      display:none;flex-direction:column;gap:4px;padding:10px 24px 20px;
+      border-top:1px solid var(--border);
+    }
+    .mobile-panel.open{display:flex;}
+    .mobile-panel a{padding:12px 4px;text-decoration:none;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);}
+    .mobile-panel .btn{margin-top:10px;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:96px 0 80px;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+  .hero h1{font-size:clamp(2.1rem,4.2vw,3.4rem);}
+  .hero-sub{font-size:1.08rem;max-width:52ch;}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+  .badge{
+    display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);
+    border:1px solid var(--border);padding:8px 14px;border-radius:999px;background:var(--surface);
+  }
+  .badge svg{width:14px;height:14px;stroke:var(--accent-2);}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px;}
+  .hero-art{position:relative;}
+
+  /* ---------- Shared card / section styles ---------- */
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head p{font-size:1.05rem;}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:28px;
+  }
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  /* ---------- Services ---------- */
+  .services{padding:80px 0;}
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:860px){.service-grid{grid-template-columns:1fr;}}
+  .service-card{transition:border-color .2s, transform .2s;}
+  .service-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .icon-wrap{
+    width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:var(--surface-2);margin-bottom:18px;
+  }
+  .icon-wrap svg{width:24px;height:24px;stroke:var(--accent-2);fill:none;stroke-width:1.6;}
+  .service-card h3{font-size:1.15rem;}
+  .foundations{margin-top:46px;border-top:1px solid var(--border);padding-top:36px;}
+  .foundations-label{font-size:.85rem;font-weight:700;color:var(--muted-2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:12px;}
+  .chip{
+    display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;
+    background:var(--surface);border:1px solid var(--border);font-size:.9rem;font-weight:600;color:var(--text);
+  }
+  .chip svg{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:1.6;}
+
+  /* ---------- About ---------- */
+  .about{padding:80px 0;background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:start;}
+  @media (max-width:900px){.about-grid{grid-template-columns:1fr;}}
+  .monogram{
+    width:100%;aspect-ratio:1;border-radius:24px;border:1px solid var(--border);
+    background:var(--surface);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  }
+  .monogram span{
+    font-size:5rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .cred-list{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .cred-list li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--muted);}
+  .cred-list svg{width:17px;height:17px;stroke:var(--accent-2);fill:none;stroke-width:2;flex-shrink:0;margin-top:2px;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;}
+  .tag{font-size:.78rem;font-weight:700;color:var(--muted-2);border:1px solid var(--border);border-radius:8px;padding:6px 10px;}
+
+  /* ---------- Insights ---------- */
+  .insights{padding:80px 0;}
+  .insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:900px){.insight-grid{grid-template-columns:1fr;}}
+  .insight-card{display:flex;flex-direction:column;}
+  .insight-badge{
+    align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:#04101a;background:var(--gradient);padding:5px 10px;border-radius:999px;margin-bottom:16px;
+  }
+  .insight-card h3{font-size:1.08rem;}
+  .insight-card p{font-size:.92rem;flex:1;}
+  .insight-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.88rem;color:var(--accent-2);text-decoration:none;margin-top:12px;}
+  .insight-link svg{width:14px;height:14px;stroke:var(--accent-2);fill:none;stroke-width:2;transition:transform .15s;}
+  .insight-link:hover svg{transform:translate(2px,-2px);}
+  .insight-card details{margin-top:12px;}
+  .insight-card summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--accent-2);list-style:none;}
+  .insight-card summary::-webkit-details-marker{display:none;}
+  .insight-full{font-size:.86rem;color:var(--muted);white-space:pre-line;margin-top:12px;max-height:340px;overflow-y:auto;padding-right:4px;}
+
+  /* ---------- Contact ---------- */
+  .contact{padding:80px 0;background:var(--bg-alt);border-top:1px solid var(--border);}
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start;}
+  @media (max-width:900px){.contact-grid{grid-template-columns:1fr;}}
+  .book-card{display:flex;flex-direction:column;gap:14px;}
+  .divider-row{display:flex;align-items:center;gap:12px;color:var(--muted-2);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:22px 0;}
+  .divider-row::before,.divider-row::after{content:"";flex:1;height:1px;background:var(--border);}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+  .field label{font-size:.82rem;font-weight:700;color:var(--muted);}
+  .field input,.field select,.field textarea{
+    background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);
+    padding:11px 13px;font-family:inherit;font-size:.95rem;resize:vertical;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);}
+  .form-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:520px){.form-row2{grid-template-columns:1fr;}}
+  .form-note{font-size:.78rem;color:var(--muted-2);margin-top:10px;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:48px 0 30px;border-top:1px solid var(--border);}
+  .footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:28px;}
+  .footer-nav{display:flex;gap:22px;flex-wrap:wrap;list-style:none;padding:0;margin:0;}
+  .footer-nav a{text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:600;background:none;border:none;cursor:pointer;font-family:inherit;padding:0;}
+  .footer-nav a:hover{color:var(--accent-2);}
+  .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted-2);font-size:.8rem;border-top:1px solid var(--border);padding-top:20px;}
+
+  dialog{
+    border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);
+    max-width:520px;width:92vw;padding:28px;box-shadow:var(--shadow);
+  }
+  dialog::backdrop{background:rgba(4,7,13,.7);backdrop-filter:blur(3px);}
+  dialog h3{margin-top:0;}
+  dialog dl{margin:0;}
+  dialog dt{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted-2);margin-top:14px;}
+  dialog dd{margin:4px 0 0;color:var(--text);font-size:.92rem;}
+  .dialog-close{margin-top:24px;}
+  .placeholder-note{
+    margin-top:18px;font-size:.78rem;color:var(--accent-2);background:rgba(34,211,198,.08);
+    border:1px dashed rgba(34,211,198,.35);border-radius:10px;padding:10px 12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap">
+    <a href="#top" class="logo"><span>B<span class="ai">AI</span>T</span></a>
+    <ul class="nav-links">
+      <li><a href="#services" data-i18n="nav.services">Services</a></li>
+      <li><a href="#about" data-i18n="nav.about">About</a></li>
+      <li><a href="#insights" data-i18n="nav.insights">Insights</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="lang-en" onclick="setLang('en')">EN</button>
+        <button type="button" id="lang-de" onclick="setLang('de')">DE</button>
+      </div>
+      <a href="#contact" class="btn btn-primary desktop-only" data-i18n="nav.cta">Book a call</a>
+      <button class="burger" id="burger-btn" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-panel" id="mobile-panel">
+    <a href="#services" data-i18n="nav.services">Services</a>
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#insights" data-i18n="nav.insights">Insights</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+    <a href="#contact" class="btn btn-primary" data-i18n="nav.cta">Book a call</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow" data-i18n="hero.eyebrow">AI Business &amp; Software Consulting</div>
+        <h1 data-i18n="hero.title">Where business clarity meets agentic engineering.</h1>
+        <p class="hero-sub" data-i18n="hero.subtitle">BAIT helps banks, fintechs and SMEs turn AI from a buzzword into working software — through hybrid thinking that connects business logic and system architecture.</p>
+        <div class="cta-row">
+          <a href="#contact" class="btn btn-primary" data-i18n="hero.cta_primary">Book a call</a>
+          <a href="#services" class="btn btn-ghost" data-i18n="hero.cta_secondary">Explore services</a>
+        </div>
+        <div class="badges">
+          <span class="badge"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span data-i18n="hero.badge1">20+ years banking &amp; IT</span></span>
+          <span class="badge"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg><span data-i18n="hero.badge2">Certified Scrum Product Owner</span></span>
+          <span class="badge"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg><span data-i18n="hero.badge3">Agentic coding practitioner</span></span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 420" style="width:100%;height:auto;">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7c9eff"/>
+              <stop offset="100%" stop-color="#22d3c6"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#lg1)" stroke-width="1.4" opacity=".75">
+            <path d="M70 300 190 120 340 90"/>
+            <path d="M70 300 210 260 340 90"/>
+            <path d="M210 260 320 320"/>
+            <path d="M190 120 320 320"/>
+            <path d="M70 300 340 320"/>
+            <path d="M340 320 340 90"/>
+          </g>
+          <g>
+            <circle cx="70" cy="300" r="10" fill="#0e1526" stroke="#7c9eff" stroke-width="2"/>
+            <circle cx="190" cy="120" r="7" fill="#0e1526" stroke="#7c9eff" stroke-width="2"/>
+            <circle cx="340" cy="90" r="14" fill="url(#lg1)"/>
+            <circle cx="210" cy="260" r="9" fill="#0e1526" stroke="#22d3c6" stroke-width="2"/>
+            <circle cx="320" cy="320" r="11" fill="#0e1526" stroke="#22d3c6" stroke-width="2"/>
+            <circle cx="340" cy="320" r="6" fill="#0e1526" stroke="#7c9eff" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" data-i18n="services.eyebrow">Services</div>
+        <h2 data-i18n="services.title">AI-driven consulting, built on two decades of engineering discipline.</h2>
+        <p data-i18n="services.lead">The focus is AI — the foundation is classical software and business engineering.</p>
+      </div>
+
+      <div class="service-grid">
+        <div class="card service-card reveal">
+          <div class="icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4v1.2A4 4 0 0 0 5 11v2a4 4 0 0 0 3 3.87V19a3 3 0 0 0 6 0v-2.13A4 4 0 0 0 17 13v-2a4 4 0 0 0-3-3.8V6a4 4 0 0 0-2-4Z"/><path d="M9 11h.01M15 11h.01"/></svg></div>
+          <h3 data-i18n="services.card1.title">AI Business Consulting</h3>
+          <p data-i18n="services.card1.desc">Cut through the hype. Identify where AI genuinely moves the needle in your operating model, and build the roadmap, guardrails and governance to get there safely.</p>
+        </div>
+        <div class="card service-card reveal">
+          <div class="icon-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="15" width="7" height="7" rx="1.5"/><path d="M14 18h7M17.5 15v6"/></svg></div>
+          <h3 data-i18n="services.card2.title">Agentic Software Development</h3>
+          <p data-i18n="services.card2.desc">Software built with AI coding agents as first-class team members — architected for maintainability, not just speed. From greenfield systems to agent-assisted extensions of legacy platforms.</p>
+        </div>
+        <div class="card service-card reveal">
+          <div class="icon-wrap"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 4-2 2 4 9a2 2 0 0 1-2 3H8a2 2 0 0 1-2-3l4-9-2-2 1-4Z"/><path d="M8.5 14h7"/></svg></div>
+          <h3 data-i18n="services.card3.title">AI-Backed Rapid Prototyping</h3>
+          <p data-i18n="services.card3.desc">Validate ideas in days, not quarters. Working prototypes powered by AI-assisted development turn a business hypothesis into something stakeholders can actually click through.</p>
+        </div>
+      </div>
+
+      <div class="foundations reveal">
+        <div class="foundations-label" data-i18n="services.foundations.label">Core foundations</div>
+        <div class="chip-row">
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M9 15l3-4 3 3 4-6"/></svg><span data-i18n="services.chip1">Data Science</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span data-i18n="services.chip2">Data Engineering</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l3-3 3 2 5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span data-i18n="services.chip3">Business Analysis</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13 5l-2 14"/></svg><span data-i18n="services.chip4">Software Development</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <div class="monogram"><span>CK</span></div>
+        <ul class="cred-list">
+          <li><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg><span data-i18n="about.cred1">Project Management (Advanced) · FH Technikum Wien</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg><span data-i18n="about.cred2">PSPO I · Scrum.org</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg><span data-i18n="about.cred3">20+ years in banking &amp; fintech</span></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Java</span><span class="tag">Python</span><span class="tag">Scala</span>
+          <span class="tag">SQL / PL-SQL</span><span class="tag">Machine Learning</span>
+          <span class="tag">Data Analytics</span><span class="tag">Agentic Coding</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="eyebrow" data-i18n="about.eyebrow">About</div>
+        <h2 data-i18n="about.title">A hybrid thinker, not a prompt engineer.</h2>
+        <p data-i18n="about.p1">BAIT is built around Christian Kindler, a consultant and engineer based in Winterthur, Switzerland, with more than two decades in banking, fintech and software delivery — from Treasury &amp; Securities Processing and Avaloq core banking to portfolio-optimization engines and payment infrastructure.</p>
+        <p data-i18n="about.p2">AI rewards clarity — and clarity emerges at the intersection of business understanding and technical execution. That's the core belief behind BAIT: the biggest leverage right now doesn't belong to pure developers or pure business analysts, but to people who connect both.</p>
+        <p data-i18n="about.p3">The future doesn't belong to the "prompt engineer" — it belongs to the hybrid thinker who cleanly connects business and technology.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSIGHTS ================= -->
+  <section class="insights" id="insights">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" data-i18n="insights.eyebrow">Insights</div>
+        <h2 data-i18n="insights.title">Recent thinking</h2>
+        <p data-i18n="insights.lead">Notes from the field on where AI-assisted engineering is actually heading.</p>
+      </div>
+      <div class="insight-grid">
+
+        <div class="card insight-card reveal">
+          <span class="insight-badge" data-i18n="insights.badge_field">Field notes</span>
+          <h3 data-i18n="insights.post1.title">Vibe Coding vs. Agentic Coding</h3>
+          <p data-i18n="insights.post1.teaser">Small tools get "vibe-coded" in minutes — but is that the same discipline as agentic coding? A look at throwaway software, and why organizations should provide sandboxes rather than fight the trend.</p>
+          <a class="insight-link" href="https://de.linkedin.com/posts/christiankindler_aktuell-stehen-wir-an-einem-spannenden-punkt-activity-7480935420814544896-g4Nt" target="_blank" rel="noopener">
+            <span data-i18n="insights.readmore">Read on LinkedIn</span>
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+
+        <div class="card insight-card reveal">
+          <span class="insight-badge" data-i18n="insights.badge_field">Field notes</span>
+          <h3 data-i18n="insights.post2.title">Build vs. Buy Is Shifting for SMEs</h3>
+          <p data-i18n="insights.post2.teaser">Agentic coding is changing the economics of custom software. The real bottleneck for SMEs was never technology — it's an outdated assumption about what bespoke software costs.</p>
+          <a class="insight-link" href="https://de.linkedin.com/posts/christiankindler_agenticcoding-buildvsbuy-kmudigitalisierung-activity-7478346158776496129-Xp4J" target="_blank" rel="noopener">
+            <span data-i18n="insights.readmore">Read on LinkedIn</span>
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+
+        <div class="card insight-card reveal">
+          <span class="insight-badge" data-i18n="insights.badge_latest">Latest thinking</span>
+          <h3 data-i18n="insights.post3.title">The Hybrid Thinker Has the Edge</h3>
+          <p data-i18n="insights.post3.teaser">The biggest leverage from AI in software engineering right now belongs neither to pure developers nor pure business analysts — but to those who connect both. Full original post (German) below.</p>
+          <details>
+            <summary data-i18n="insights.post3.expand">Read full original post (DE)</summary>
+            <div class="insight-full">Viele sprechen darüber, wie stark AI das Software Engineering verändert. Was dabei oft übersehen wird: Den größten Hebel haben aktuell nicht reine Entwickler – und auch nicht reine Business Analysten.
+
+Am meisten profitieren diejenigen, die beides verbinden.
+
+Schon immer war es ein klarer Vorteil, wenn Entwickler das Business verstehen – oder sich zumindest schnell in fachliche Zusammenhänge einarbeiten können. AI verstärkt diesen Effekt massiv.
+
+Warum?
+
+AI-gestütztes Coding ist kein „Magie-Button". Die Qualität der Ergebnisse hängt direkt davon ab, wie präzise Probleme formuliert werden – fachlich wie technisch.
+
+Wer nur technisch denkt, übersieht oft: fachliche Randbedingungen, implizite Annahmen im Business, Zielkonflikte in Anforderungen.
+
+Wer nur aus Business-Sicht denkt, unterschätzt: architektonische Konsequenzen, Systemgrenzen und Trade-offs, wie man Anforderungen in robuste, wartbare Lösungen übersetzt.
+
+Das Ergebnis sieht man häufig in der Praxis: Architekturentscheidungen werden „nach Gefühl" getroffen, weil die eigentliche Fragestellung an das Modell nicht sauber formuliert wurde. Wenn schon der Prompt unklar ist, wird auch die Antwort unscharf.
+
+Und dann passiert genau das, was viele aktuell beobachten: Mehr Iterationen, mehr Tokens, mehr Kosten – aber nicht unbedingt bessere Resultate.
+
+AI belohnt Klarheit. Und Klarheit entsteht an der Schnittstelle zwischen Business-Verständnis und technischer Umsetzung.
+
+Wer beides beherrscht: stellt bessere Fragen, trifft fundiertere Architekturentscheidungen, reduziert Iterationen drastisch, und nutzt AI nicht als Spielzeug, sondern als echten Multiplikator.
+
+Die Zukunft gehört nicht dem „Prompt Engineer", sondern dem hybriden Denker, der Business und Technik sauber verbindet.</div>
+          </details>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" data-i18n="contact.eyebrow">Contact</div>
+        <h2 data-i18n="contact.title">Let's talk about what AI can actually do for you.</h2>
+        <p data-i18n="contact.lead">Book a short introductory call directly, or send a message and I'll get back to you.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card book-card reveal">
+          <h3 data-i18n="contact.book_title">Book a call</h3>
+          <p data-i18n="contact.book_desc">Pick a slot that works for you — 30 minutes, no obligation.</p>
+          <a id="calendly-link" class="btn btn-primary btn-block" href="#" target="_blank" rel="noopener" data-i18n="contact.book_button">Open calendar</a>
+          <p class="form-note" data-i18n="contact.book_note">Calendar link will be added shortly — use the message form in the meantime.</p>
+        </div>
+
+        <form class="card reveal" id="booking-form">
+          <div class="form-row2">
+            <div class="field">
+              <label for="f-name" data-i18n="contact.label_name">Name</label>
+              <input id="f-name" name="name" type="text" required>
+            </div>
+            <div class="field">
+              <label for="f-email" data-i18n="contact.label_email">Email</label>
+              <input id="f-email" name="email" type="email" required>
+            </div>
+          </div>
+          <div class="form-row2">
+            <div class="field">
+              <label for="f-company" data-i18n="contact.label_company">Company (optional)</label>
+              <input id="f-company" name="company" type="text">
+            </div>
+            <div class="field">
+              <label for="f-topic" data-i18n="contact.label_topic">Topic</label>
+              <select id="f-topic" name="topic">
+                <option data-i18n="services.card1.title">AI Business Consulting</option>
+                <option data-i18n="services.card2.title">Agentic Software Development</option>
+                <option data-i18n="services.card3.title">AI-Backed Rapid Prototyping</option>
+                <option data-i18n="contact.topic_other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-message" data-i18n="contact.label_message">Message</label>
+            <textarea id="f-message" name="message" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="contact.form_button">Send request</button>
+          <p class="form-note" data-i18n="contact.form_note">This opens your email client with a pre-filled message — nothing is sent automatically.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a href="#top" class="logo"><span>B<span class="ai">AI</span>T</span></a>
+        <p style="max-width:38ch;margin-top:10px;" data-i18n="footer.tagline">AI business consulting, agentic software development, and rapid prototyping.</p>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#insights" data-i18n="nav.insights">Insights</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        <li><a href="https://ch.linkedin.com/in/christiankindler" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="javascript:void(0)" onclick="document.getElementById('impressum-dialog').showModal()" data-i18n="footer.impressum">Impressum</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> BAIT Consult AG · BAIT</span>
+      <span data-i18n="footer.rights">All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="impressum-dialog">
+  <h3 data-i18n="footer.impressum">Impressum</h3>
+  <dl>
+    <dt data-i18n="impressum.company">Company</dt>
+    <dd id="imp-name"></dd>
+    <dt data-i18n="impressum.address">Address</dt>
+    <dd id="imp-address"></dd>
+    <dt data-i18n="impressum.uid">UID / Commercial Register No.</dt>
+    <dd id="imp-uid"></dd>
+    <dt data-i18n="impressum.represented">Represented by</dt>
+    <dd id="imp-rep"></dd>
+    <dt data-i18n="impressum.contact">Contact</dt>
+    <dd id="imp-email"></dd>
+  </dl>
+  <p class="placeholder-note" data-i18n="impressum.placeholder_note">Placeholder — replace with the registered company details before publishing.</p>
+  <button class="btn btn-ghost dialog-close" onclick="document.getElementById('impressum-dialog').close()" data-i18n="impressum.close">Close</button>
+</dialog>
+
+<script>
+  // ---------------------------------------------------------------
+  // CONFIG — fill in real values before launch.
+  // ---------------------------------------------------------------
+  const CONFIG = {
+    // TODO: replace with the real scheduling link (Calendly, Cal.com, ...)
+    calendlyUrl: "https://calendly.com/office-bait-consult/30min",
+    contactEmail: "office.bait.consult@gmail.com",
+    impressum: {
+      legalName: "[BAIT Consult AG]",
+      street: "[Bahnhofstrasse 27]",
+      city: "[6301 Zug]",
+      uid: "[CHE-CHE-114.547.452]",
+      represented: "Christian Kindler"
+    }
+  };
+
+  // ---------------------------------------------------------------
+  // i18n
+  // ---------------------------------------------------------------
+  const I18N = {
+    "nav.services": {en:"Services", de:"Leistungen"},
+    "nav.about": {en:"About", de:"Über mich"},
+    "nav.insights": {en:"Insights", de:"Insights"},
+    "nav.contact": {en:"Contact", de:"Kontakt"},
+    "nav.cta": {en:"Book a call", de:"Termin buchen"},
+
+    "hero.eyebrow": {en:"AI Business &amp; Software Consulting", de:"AI Business- &amp; Software-Consulting"},
+    "hero.title": {en:"Where business clarity meets agentic engineering.", de:"Wo Business-Klarheit auf agentisches Engineering trifft."},
+    "hero.subtitle": {en:"BAIT helps banks, fintechs and SMEs turn AI from a buzzword into working software — through hybrid thinking that connects business logic and system architecture.", de:"BAIT hilft Banken, Fintechs und KMU, AI vom Buzzword zu funktionierender Software zu machen – durch hybrides Denken, das Business-Logik und Systemarchitektur verbindet."},
+    "hero.cta_primary": {en:"Book a call", de:"Termin buchen"},
+    "hero.cta_secondary": {en:"Explore services", de:"Leistungen entdecken"},
+    "hero.badge1": {en:"20+ years banking &amp; IT", de:"20+ Jahre Banking &amp; IT"},
+    "hero.badge2": {en:"Certified Scrum Product Owner", de:"Certified Scrum Product Owner"},
+    "hero.badge3": {en:"Agentic coding practitioner", de:"Agentic-Coding-Praktiker"},
+
+    "services.eyebrow": {en:"Services", de:"Leistungen"},
+    "services.title": {en:"AI-driven consulting, built on two decades of engineering discipline.", de:"AI-getriebenes Consulting, gebaut auf zwei Jahrzehnten Engineering-Disziplin."},
+    "services.lead": {en:"The focus is AI — the foundation is classical software and business engineering.", de:"Der Fokus liegt auf AI – das Fundament ist klassisches Software- und Business-Engineering."},
+    "services.card1.title": {en:"AI Business Consulting", de:"AI Business Consulting"},
+    "services.card1.desc": {en:"Cut through the hype. Identify where AI genuinely moves the needle in your operating model, and build the roadmap, guardrails and governance to get there safely.", de:"Weniger Hype, mehr Substanz. Wir identifizieren, wo AI in Ihrem Betriebsmodell wirklich den Unterschied macht – inklusive Roadmap, Leitplanken und Governance."},
+    "services.card2.title": {en:"Agentic Software Development", de:"Agentische Softwareentwicklung"},
+    "services.card2.desc": {en:"Software built with AI coding agents as first-class team members — architected for maintainability, not just speed. From greenfield systems to agent-assisted extensions of legacy platforms.", de:"Software, die mit AI-Coding-Agenten als vollwertigen Teammitgliedern entsteht – für Wartbarkeit gebaut, nicht nur für Tempo. Von Greenfield-Systemen bis zu agentengestützten Erweiterungen bestehender Plattformen."},
+    "services.card3.title": {en:"AI-Backed Rapid Prototyping", de:"AI-gestütztes Rapid Prototyping"},
+    "services.card3.desc": {en:"Validate ideas in days, not quarters. Working prototypes powered by AI-assisted development turn a business hypothesis into something stakeholders can actually click through.", de:"Ideen in Tagen statt Quartalen validieren. Funktionsfähige Prototypen mit AI-gestützter Entwicklung machen aus einer Business-Hypothese etwas, durch das Stakeholder tatsächlich klicken können."},
+    "services.foundations.label": {en:"Core foundations", de:"Kernkompetenzen im Fundament"},
+    "services.chip1": {en:"Data Science", de:"Data Science"},
+    "services.chip2": {en:"Data Engineering", de:"Data Engineering"},
+    "services.chip3": {en:"Business Analysis", de:"Business-Analyse"},
+    "services.chip4": {en:"Software Development", de:"Softwareentwicklung"},
+
+    "about.eyebrow": {en:"About", de:"Über mich"},
+    "about.title": {en:"A hybrid thinker, not a prompt engineer.", de:"Ein hybrider Denker, kein Prompt Engineer."},
+    "about.p1": {en:"BAIT is built around Christian Kindler, a consultant and engineer based in Winterthur, Switzerland, with more than two decades in banking, fintech and software delivery — from Treasury &amp; Securities Processing and Avaloq core banking to portfolio-optimization engines and payment infrastructure.", de:"BAIT steht für Christian Kindler, Consultant und Engineer aus Winterthur – mit über zwei Jahrzehnten Erfahrung in Banking, Fintech und Softwareentwicklung: von Treasury &amp; Securities Processing und Avaloq Core Banking bis zu Portfolio-Optimierungs-Engines und Zahlungsinfrastruktur."},
+    "about.p2": {en:"AI rewards clarity — and clarity emerges at the intersection of business understanding and technical execution. That's the core belief behind BAIT: the biggest leverage right now doesn't belong to pure developers or pure business analysts, but to people who connect both.", de:"AI belohnt Klarheit – und Klarheit entsteht an der Schnittstelle zwischen Business-Verständnis und technischer Umsetzung. Das ist die Grundüberzeugung hinter BAIT: Den größten Hebel haben aktuell nicht reine Entwickler oder reine Business-Analysten, sondern jene, die beides verbinden."},
+    "about.p3": {en:"The future doesn't belong to the “prompt engineer” — it belongs to the hybrid thinker who cleanly connects business and technology.", de:"Die Zukunft gehört nicht dem „Prompt Engineer“, sondern dem hybriden Denker, der Business und Technik sauber verbindet."},
+    "about.cred1": {en:"Project Management (Advanced) · FH Technikum Wien", de:"Projektmanagement (Advanced) · FH Technikum Wien"},
+    "about.cred2": {en:"PSPO I · Scrum.org", de:"PSPO I · Scrum.org"},
+    "about.cred3": {en:"20+ years in banking &amp; fintech", de:"20+ Jahre in Banking &amp; Fintech"},
+
+    "insights.eyebrow": {en:"Insights", de:"Insights"},
+    "insights.title": {en:"Recent thinking", de:"Aktuelle Gedanken"},
+    "insights.lead": {en:"Notes from the field on where AI-assisted engineering is actually heading.", de:"Notizen aus der Praxis dazu, wohin sich AI-gestütztes Engineering wirklich entwickelt."},
+    "insights.badge_field": {en:"Field notes", de:"Aus der Praxis"},
+    "insights.badge_latest": {en:"Latest thinking", de:"Neuester Beitrag"},
+    "insights.readmore": {en:"Read on LinkedIn", de:"Auf LinkedIn lesen"},
+    "insights.post1.title": {en:"Vibe Coding vs. Agentic Coding", de:"Vibe Coding vs. Agentic Coding"},
+    "insights.post1.teaser": {en:"Small tools get “vibe-coded” in minutes — but is that the same discipline as agentic coding? A look at throwaway software, and why organizations should provide sandboxes rather than fight the trend.", de:"Kleine Tools werden in Minuten „vibe-gecodet“ – aber ist das dieselbe Disziplin wie Agentic Coding? Ein Blick auf Einwegsoftware – und warum Unternehmen Sandboxes bereitstellen sollten, statt den Trend zu bekämpfen."},
+    "insights.post2.title": {en:"Build vs. Buy Is Shifting for SMEs", de:"Build vs. Buy verschiebt sich für KMU"},
+    "insights.post2.teaser": {en:"Agentic coding is changing the economics of custom software. The real bottleneck for SMEs was never technology — it's an outdated assumption about what bespoke software costs.", de:"Agentic Coding verändert die Ökonomie von Individualsoftware. Der eigentliche Engpass für KMU war nie die Technologie – sondern eine veraltete Annahme über die Kosten von Individualsoftware."},
+    "insights.post3.title": {en:"The Hybrid Thinker Has the Edge", de:"Der hybride Denker hat den Vorteil"},
+    "insights.post3.teaser": {en:"The biggest leverage from AI in software engineering right now belongs neither to pure developers nor pure business analysts — but to those who connect both. Full original post (German) below.", de:"Den größten Hebel durch AI im Software Engineering haben aktuell weder reine Entwickler noch reine Business-Analysten – sondern jene, die beides verbinden. Vollständiger Original-Beitrag unten."},
+    "insights.post3.expand": {en:"Read full original post (DE)", de:"Vollständigen Beitrag lesen"},
+
+    "contact.eyebrow": {en:"Contact", de:"Kontakt"},
+    "contact.title": {en:"Let's talk about what AI can actually do for you.", de:"Sprechen wir darüber, was AI für Sie wirklich leisten kann."},
+    "contact.lead": {en:"Book a short introductory call directly, or send a message and I'll get back to you.", de:"Buchen Sie direkt ein kurzes Erstgespräch oder schreiben Sie mir – ich melde mich zeitnah."},
+    "contact.book_title": {en:"Book a call", de:"Termin buchen"},
+    "contact.book_desc": {en:"Pick a slot that works for you — 30 minutes, no obligation.", de:"Wählen Sie einen passenden Termin – 30 Minuten, unverbindlich."},
+    "contact.book_button": {en:"Open calendar", de:"Kalender öffnen"},
+    "contact.book_note": {en:"Calendar link will be added shortly — use the message form in the meantime.", de:"Der Kalender-Link folgt in Kürze – nutzen Sie in der Zwischenzeit das Kontaktformular."},
+    "contact.label_name": {en:"Name", de:"Name"},
+    "contact.label_email": {en:"Email", de:"E-Mail"},
+    "contact.label_company": {en:"Company (optional)", de:"Unternehmen (optional)"},
+    "contact.label_topic": {en:"Topic", de:"Thema"},
+    "contact.topic_other": {en:"Other", de:"Sonstiges"},
+    "contact.label_message": {en:"Message", de:"Nachricht"},
+    "contact.form_button": {en:"Send request", de:"Anfrage senden"},
+    "contact.form_note": {en:"This opens your email client with a pre-filled message — nothing is sent automatically.", de:"Dies öffnet Ihr E-Mail-Programm mit einer vorausgefüllten Nachricht – es wird nichts automatisch versendet."},
+
+    "footer.tagline": {en:"AI business consulting, agentic software development, and rapid prototyping.", de:"AI Business Consulting, agentische Softwareentwicklung und Rapid Prototyping."},
+    "footer.impressum": {en:"Impressum", de:"Impressum"},
+    "footer.rights": {en:"All rights reserved.", de:"Alle Rechte vorbehalten."},
+
+    "impressum.company": {en:"Company", de:"Firma"},
+    "impressum.address": {en:"Address", de:"Adresse"},
+    "impressum.uid": {en:"UID / Commercial Register No.", de:"UID / Handelsregister-Nr."},
+    "impressum.represented": {en:"Represented by", de:"Vertreten durch"},
+    "impressum.contact": {en:"Contact", de:"Kontakt"},
+    "impressum.placeholder_note": {en:"Placeholder — replace with the registered company details before publishing.", de:"Platzhalter – vor Veröffentlichung durch die tatsächlichen Handelsregisterdaten ersetzen."},
+    "impressum.close": {en:"Close", de:"Schliessen"}
+  };
+
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    localStorage.setItem('bait-lang', lang);
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      const key = el.getAttribute('data-i18n');
+      const entry = I18N[key];
+      if (entry) el.innerHTML = entry[lang] || entry.en;
+    });
+    document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+    document.getElementById('lang-de').classList.toggle('active', lang === 'de');
+  }
+
+  // ---------------------------------------------------------------
+  // Wire up config-driven elements
+  // ---------------------------------------------------------------
+  document.getElementById('calendly-link').href = CONFIG.calendlyUrl;
+  document.getElementById('imp-name').textContent = CONFIG.impressum.legalName;
+  document.getElementById('imp-address').textContent = CONFIG.impressum.street + ", " + CONFIG.impressum.city;
+  document.getElementById('imp-uid').textContent = CONFIG.impressum.uid;
+  document.getElementById('imp-rep').textContent = CONFIG.impressum.represented;
+  document.getElementById('imp-email').textContent = CONFIG.contactEmail;
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------------------------------------------------------------
+  // Mobile nav
+  // ---------------------------------------------------------------
+  const burger = document.getElementById('burger-btn');
+  const panel = document.getElementById('mobile-panel');
+  burger.addEventListener('click', function(){
+    const open = panel.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  panel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ panel.classList.remove('open'); });
+  });
+
+  // ---------------------------------------------------------------
+  // Scroll reveal
+  // ---------------------------------------------------------------
+  const io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // ---------------------------------------------------------------
+  // Booking form -> mailto fallback
+  // ---------------------------------------------------------------
+  document.getElementById('booking-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('f-name').value;
+    const email = document.getElementById('f-email').value;
+    const company = document.getElementById('f-company').value;
+    const topic = document.getElementById('f-topic').value;
+    const message = document.getElementById('f-message').value;
+
+    const subject = "BAIT inquiry: " + topic;
+    const bodyLines = [
+      "Name: " + name,
+      "Email: " + email,
+      company ? "Company: " + company : null,
+      "Topic: " + topic,
+      "",
+      message
+    ].filter(Boolean);
+
+    const mailto = "mailto:" + CONFIG.contactEmail +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(bodyLines.join("\n"));
+    window.location.href = mailto;
+  });
+
+  // ---------------------------------------------------------------
+  // Init language
+  // ---------------------------------------------------------------
+  const saved = localStorage.getItem('bait-lang');
+  const initial = saved || (navigator.language && navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en');
+  setLang(initial);
+</script>
+
+</body>
+</html>
