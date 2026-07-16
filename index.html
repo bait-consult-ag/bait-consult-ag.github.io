@@ -185,10 +185,6 @@
   .insight-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.88rem;color:var(--accent-2);text-decoration:none;margin-top:12px;}
   .insight-link svg{width:14px;height:14px;stroke:var(--accent-2);fill:none;stroke-width:2;transition:transform .15s;}
   .insight-link:hover svg{transform:translate(2px,-2px);}
-  .insight-card details{margin-top:12px;}
-  .insight-card summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--accent-2);list-style:none;}
-  .insight-card summary::-webkit-details-marker{display:none;}
-  .insight-full{font-size:.86rem;color:var(--muted);white-space:pre-line;margin-top:12px;max-height:340px;overflow-y:auto;padding-right:4px;}
 
   /* ---------- Contact ---------- */
   .contact{padding:80px 0;background:var(--bg-alt);border-top:1px solid var(--border);}
@@ -372,6 +368,10 @@
         <p data-i18n="about.p1">BAIT is built around Christian Kindler, a consultant and engineer based in Winterthur, Switzerland, with more than two decades in banking, fintech and software delivery — from Treasury &amp; Securities Processing and Avaloq core banking to portfolio-optimization engines and payment infrastructure.</p>
         <p data-i18n="about.p2">AI rewards clarity — and clarity emerges at the intersection of business understanding and technical execution. That's the core belief behind BAIT: the biggest leverage right now doesn't belong to pure developers or pure business analysts, but to people who connect both.</p>
         <p data-i18n="about.p3">The future doesn't belong to the "prompt engineer" — it belongs to the hybrid thinker who cleanly connects business and technology.</p>
+        <a class="insight-link" href="https://kic.github.io/" target="_blank" rel="noopener">
+          <span data-i18n="about.cv_link">View full CV</span>
+          <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
       </div>
     </div>
   </section>
@@ -407,35 +407,13 @@
         </div>
 
         <div class="card insight-card reveal">
-          <span class="insight-badge" data-i18n="insights.badge_latest">Latest thinking</span>
+          <span class="insight-badge" data-i18n="insights.badge_field">Field notes</span>
           <h3 data-i18n="insights.post3.title">The Hybrid Thinker Has the Edge</h3>
-          <p data-i18n="insights.post3.teaser">The biggest leverage from AI in software engineering right now belongs neither to pure developers nor pure business analysts — but to those who connect both. Full original post (German) below.</p>
-          <details>
-            <summary data-i18n="insights.post3.expand">Read full original post (DE)</summary>
-            <div class="insight-full">Viele sprechen darüber, wie stark AI das Software Engineering verändert. Was dabei oft übersehen wird: Den größten Hebel haben aktuell nicht reine Entwickler – und auch nicht reine Business Analysten.
-
-Am meisten profitieren diejenigen, die beides verbinden.
-
-Schon immer war es ein klarer Vorteil, wenn Entwickler das Business verstehen – oder sich zumindest schnell in fachliche Zusammenhänge einarbeiten können. AI verstärkt diesen Effekt massiv.
-
-Warum?
-
-AI-gestütztes Coding ist kein „Magie-Button". Die Qualität der Ergebnisse hängt direkt davon ab, wie präzise Probleme formuliert werden – fachlich wie technisch.
-
-Wer nur technisch denkt, übersieht oft: fachliche Randbedingungen, implizite Annahmen im Business, Zielkonflikte in Anforderungen.
-
-Wer nur aus Business-Sicht denkt, unterschätzt: architektonische Konsequenzen, Systemgrenzen und Trade-offs, wie man Anforderungen in robuste, wartbare Lösungen übersetzt.
-
-Das Ergebnis sieht man häufig in der Praxis: Architekturentscheidungen werden „nach Gefühl" getroffen, weil die eigentliche Fragestellung an das Modell nicht sauber formuliert wurde. Wenn schon der Prompt unklar ist, wird auch die Antwort unscharf.
-
-Und dann passiert genau das, was viele aktuell beobachten: Mehr Iterationen, mehr Tokens, mehr Kosten – aber nicht unbedingt bessere Resultate.
-
-AI belohnt Klarheit. Und Klarheit entsteht an der Schnittstelle zwischen Business-Verständnis und technischer Umsetzung.
-
-Wer beides beherrscht: stellt bessere Fragen, trifft fundiertere Architekturentscheidungen, reduziert Iterationen drastisch, und nutzt AI nicht als Spielzeug, sondern als echten Multiplikator.
-
-Die Zukunft gehört nicht dem „Prompt Engineer", sondern dem hybriden Denker, der Business und Technik sauber verbindet.</div>
-          </details>
+          <p data-i18n="insights.post3.teaser">The biggest leverage from AI in software engineering right now belongs neither to pure developers nor pure business analysts — but to those who connect both.</p>
+          <a class="insight-link" href="https://de.linkedin.com/posts/christiankindler_viele-sprechen-dar%C3%BCber-wie-stark-ai-das-activity-7483456665657229312-7Ahi" target="_blank" rel="noopener">
+            <span data-i18n="insights.readmore">Read on LinkedIn</span>
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
         </div>
 
       </div>
@@ -594,6 +572,7 @@ Die Zukunft gehört nicht dem „Prompt Engineer", sondern dem hybriden Denker, 
     "about.p1": {en:"BAIT is built around Christian Kindler, a consultant and engineer based in Winterthur, Switzerland, with more than two decades in banking, fintech and software delivery — from Treasury &amp; Securities Processing and Avaloq core banking to portfolio-optimization engines and payment infrastructure.", de:"BAIT steht für Christian Kindler, Consultant und Engineer aus Winterthur – mit über zwei Jahrzehnten Erfahrung in Banking, Fintech und Softwareentwicklung: von Treasury &amp; Securities Processing und Avaloq Core Banking bis zu Portfolio-Optimierungs-Engines und Zahlungsinfrastruktur."},
     "about.p2": {en:"AI rewards clarity — and clarity emerges at the intersection of business understanding and technical execution. That's the core belief behind BAIT: the biggest leverage right now doesn't belong to pure developers or pure business analysts, but to people who connect both.", de:"AI belohnt Klarheit – und Klarheit entsteht an der Schnittstelle zwischen Business-Verständnis und technischer Umsetzung. Das ist die Grundüberzeugung hinter BAIT: Den größten Hebel haben aktuell nicht reine Entwickler oder reine Business-Analysten, sondern jene, die beides verbinden."},
     "about.p3": {en:"The future doesn't belong to the “prompt engineer” — it belongs to the hybrid thinker who cleanly connects business and technology.", de:"Die Zukunft gehört nicht dem „Prompt Engineer“, sondern dem hybriden Denker, der Business und Technik sauber verbindet."},
+    "about.cv_link": {en:"View full CV", de:"Vollständigen Lebenslauf ansehen"},
     "about.cred1": {en:"Project Management (Advanced) · FH Technikum Wien", de:"Projektmanagement (Advanced) · FH Technikum Wien"},
     "about.cred2": {en:"PSPO I · Scrum.org", de:"PSPO I · Scrum.org"},
     "about.cred3": {en:"20+ years in banking &amp; fintech", de:"20+ Jahre in Banking &amp; Fintech"},
@@ -602,15 +581,13 @@ Die Zukunft gehört nicht dem „Prompt Engineer", sondern dem hybriden Denker, 
     "insights.title": {en:"Recent thinking", de:"Aktuelle Gedanken"},
     "insights.lead": {en:"Notes from the field on where AI-assisted engineering is actually heading.", de:"Notizen aus der Praxis dazu, wohin sich AI-gestütztes Engineering wirklich entwickelt."},
     "insights.badge_field": {en:"Field notes", de:"Aus der Praxis"},
-    "insights.badge_latest": {en:"Latest thinking", de:"Neuester Beitrag"},
     "insights.readmore": {en:"Read on LinkedIn", de:"Auf LinkedIn lesen"},
     "insights.post1.title": {en:"Vibe Coding vs. Agentic Coding", de:"Vibe Coding vs. Agentic Coding"},
     "insights.post1.teaser": {en:"Small tools get “vibe-coded” in minutes — but is that the same discipline as agentic coding? A look at throwaway software, and why organizations should provide sandboxes rather than fight the trend.", de:"Kleine Tools werden in Minuten „vibe-gecodet“ – aber ist das dieselbe Disziplin wie Agentic Coding? Ein Blick auf Einwegsoftware – und warum Unternehmen Sandboxes bereitstellen sollten, statt den Trend zu bekämpfen."},
     "insights.post2.title": {en:"Build vs. Buy Is Shifting for SMEs", de:"Build vs. Buy verschiebt sich für KMU"},
     "insights.post2.teaser": {en:"Agentic coding is changing the economics of custom software. The real bottleneck for SMEs was never technology — it's an outdated assumption about what bespoke software costs.", de:"Agentic Coding verändert die Ökonomie von Individualsoftware. Der eigentliche Engpass für KMU war nie die Technologie – sondern eine veraltete Annahme über die Kosten von Individualsoftware."},
     "insights.post3.title": {en:"The Hybrid Thinker Has the Edge", de:"Der hybride Denker hat den Vorteil"},
-    "insights.post3.teaser": {en:"The biggest leverage from AI in software engineering right now belongs neither to pure developers nor pure business analysts — but to those who connect both. Full original post (German) below.", de:"Den größten Hebel durch AI im Software Engineering haben aktuell weder reine Entwickler noch reine Business-Analysten – sondern jene, die beides verbinden. Vollständiger Original-Beitrag unten."},
-    "insights.post3.expand": {en:"Read full original post (DE)", de:"Vollständigen Beitrag lesen"},
+    "insights.post3.teaser": {en:"The biggest leverage from AI in software engineering right now belongs neither to pure developers nor pure business analysts — but to those who connect both.", de:"Den größten Hebel durch AI im Software Engineering haben aktuell weder reine Entwickler noch reine Business-Analysten – sondern jene, die beides verbinden."},
 
     "contact.eyebrow": {en:"Contact", de:"Kontakt"},
     "contact.title": {en:"Let's talk about what AI can actually do for you.", de:"Sprechen wir darüber, was AI für Sie wirklich leisten kann."},
