@@ -28,4 +28,4 @@ The script has a few cooperating pieces that you must keep in sync when editing 
 
 ## Icons
 
-The `<head>` currently uses an inline data-URI SVG favicon. The PNG/ICO favicons and `site.webmanifest` at the repo root are not yet referenced from `index.html` (and the manifest's `name`/`short_name` are empty) — wire them up with `<link>` tags if they're meant to be used.
+The primary favicon is the inline data-URI SVG in `<head>`; `favicon.ico` (declared with `sizes="32x32"` so modern browsers still prefer the SVG) is the fallback. `apple-touch-icon.png` and `site.webmanifest` (which points at the `android-chrome-*` PNGs) cover home-screen icons. The PNG/ICO set is generated artwork of the BAIT wordmark — if the logo changes, regenerate the set rather than editing one file.
