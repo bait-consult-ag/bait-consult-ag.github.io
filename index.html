@@ -186,8 +186,25 @@
   .insight-link svg{width:14px;height:14px;stroke:var(--accent-2);fill:none;stroke-width:2;transition:transform .15s;}
   .insight-link:hover svg{transform:translate(2px,-2px);}
 
+  /* ---------- Projects ---------- */
+  .projects{padding:80px 0;background:var(--bg-alt);border-top:1px solid var(--border);}
+  .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  @media (max-width:900px){.project-grid{grid-template-columns:1fr;}}
+  .project-card{display:flex;flex-direction:column;transition:border-color .2s, transform .2s;}
+  .project-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .project-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin-bottom:12px;}
+  .project-org{font-size:.78rem;font-weight:700;color:var(--accent-2);text-transform:uppercase;letter-spacing:.06em;}
+  .project-period{font-size:.8rem;font-weight:600;color:var(--muted-2);}
+  .project-card h3{font-size:1.12rem;}
+  .project-card > p{font-size:.92rem;}
+  .project-highlights{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;flex:1;}
+  .project-highlights li{position:relative;padding-left:18px;font-size:.88rem;color:var(--muted);line-height:1.55;}
+  .project-highlights li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gradient);}
+  .project-highlights strong{color:var(--text);font-weight:700;}
+  .project-card .tag-row{margin-top:20px;}
+
   /* ---------- Contact ---------- */
-  .contact{padding:80px 0;background:var(--bg-alt);border-top:1px solid var(--border);}
+  .contact{padding:80px 0;border-top:1px solid var(--border);}
   .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start;}
   @media (max-width:900px){.contact-grid{grid-template-columns:1fr;}}
   .book-card{display:flex;flex-direction:column;gap:14px;}
@@ -205,7 +222,7 @@
   .form-note{font-size:.78rem;color:var(--muted-2);margin-top:10px;}
 
   /* ---------- Footer ---------- */
-  footer{padding:48px 0 30px;border-top:1px solid var(--border);}
+  footer{padding:48px 0 30px;background:var(--bg-alt);border-top:1px solid var(--border);}
   .footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:28px;}
   .footer-nav{display:flex;gap:22px;flex-wrap:wrap;list-style:none;padding:0;margin:0;}
   .footer-nav a{text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:600;background:none;border:none;cursor:pointer;font-family:inherit;padding:0;}
@@ -237,6 +254,7 @@
       <li><a href="#services" data-i18n="nav.services">Services</a></li>
       <li><a href="#about" data-i18n="nav.about">About</a></li>
       <li><a href="#insights" data-i18n="nav.insights">Insights</a></li>
+      <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
       <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
     <div class="nav-right">
@@ -254,6 +272,7 @@
     <a href="#services" data-i18n="nav.services">Services</a>
     <a href="#about" data-i18n="nav.about">About</a>
     <a href="#insights" data-i18n="nav.insights">Insights</a>
+    <a href="#projects" data-i18n="nav.projects">Projects</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
     <a href="#contact" class="btn btn-primary" data-i18n="nav.cta">Book a call</a>
   </div>
@@ -420,6 +439,19 @@
     </div>
   </section>
 
+  <!-- ================= PROJECTS ================= -->
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" data-i18n="projects.eyebrow">Projects</div>
+        <h2 data-i18n="projects.title">Selected projects</h2>
+        <p data-i18n="projects.lead">A selection of engagements across fintech, banking and industry — from AI-powered automation to core-banking migrations.</p>
+      </div>
+      <!-- Cards are rendered from PROJECTS in the script below -->
+      <div class="project-grid" id="project-grid"></div>
+    </div>
+  </section>
+
   <!-- ================= CONTACT ================= -->
   <section class="contact" id="contact">
     <div class="wrap">
@@ -487,6 +519,7 @@
         <li><a href="#services" data-i18n="nav.services">Services</a></li>
         <li><a href="#about" data-i18n="nav.about">About</a></li>
         <li><a href="#insights" data-i18n="nav.insights">Insights</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         <li><a href="https://ch.linkedin.com/in/christiankindler" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="javascript:void(0)" onclick="document.getElementById('impressum-dialog').showModal()" data-i18n="footer.impressum">Impressum</a></li>
@@ -540,6 +573,7 @@
     "nav.services": {en:"Services", de:"Leistungen"},
     "nav.about": {en:"About", de:"Über mich"},
     "nav.insights": {en:"Insights", de:"Insights"},
+    "nav.projects": {en:"Projects", de:"Projekte"},
     "nav.contact": {en:"Contact", de:"Kontakt"},
     "nav.cta": {en:"Book a call", de:"Termin buchen"},
 
@@ -589,6 +623,9 @@
     "insights.post3.title": {en:"The Hybrid Thinker Has the Edge", de:"Der hybride Denker hat den Vorteil"},
     "insights.post3.teaser": {en:"The biggest leverage from AI in software engineering right now belongs neither to pure developers nor pure business analysts — but to those who connect both.", de:"Den größten Hebel durch AI im Software Engineering haben aktuell weder reine Entwickler noch reine Business-Analysten – sondern jene, die beides verbinden."},
 
+    "projects.eyebrow": {en:"Projects", de:"Projekte"},
+    "projects.title": {en:"Selected projects", de:"Ausgewählte Projekte"},
+    "projects.lead": {en:"A selection of engagements across fintech, banking and industry — from AI-powered automation to core-banking migrations.", de:"Eine Auswahl von Mandaten aus Fintech, Banking und Industrie – von AI-gestützter Automatisierung bis zu Kernbanken-Migrationen."},
     "contact.eyebrow": {en:"Contact", de:"Kontakt"},
     "contact.title": {en:"Let's talk about what AI can actually do for you.", de:"Sprechen wir darüber, was AI für Sie wirklich leisten kann."},
     "contact.lead": {en:"Book a short introductory call directly, or send a message and I'll get back to you.", de:"Buchen Sie direkt ein kurzes Erstgespräch oder schreiben Sie mir – ich melde mich zeitnah."},
@@ -640,6 +677,60 @@
   document.getElementById('imp-rep').textContent = CONFIG.impressum.represented;
   document.getElementById('imp-email').textContent = CONFIG.contactEmail;
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------------------------------------------------------------
+  // Projects — data mirrored from the projects section of https://kic.github.io.
+  // Text fields are registered as I18N keys (projects.<id>.*) so setLang
+  // translates them like the rest of the page.
+  // ---------------------------------------------------------------
+  const PROJECTS = [
+    {"id": "vektor", "title": {"en": "Vektor — Fiduciary Accounting Automation Platform", "de": "Vektor — Automatisierungsplattform für die Treuhandbuchhaltung"}, "org": "Atlanto AG (via BAIT Consult AG)", "periodLabel": {"en": "March 2024 – February 2026 (2 years)", "de": "März 2024 – Februar 2026 (2 Jahre)"}, "description": {"en": "End-to-end design and development of an AI-powered backend that automates accounting for Swiss fiduciaries. The platform ingests financial documents — receipts, invoices, QR-bills — and generates correct accounting entries automatically, reaching a fully automated processing rate of over 80%.", "de": "Konzeption und Entwicklung eines KI-gestützten Backends zur Automatisierung der Buchhaltung für Schweizer Treuhandunternehmen. Die Plattform verarbeitet Finanzdokumente — Belege, Rechnungen, QR-Rechnungen — und erstellt automatisch korrekte Buchungssätze, mit einer vollautomatisierten Verarbeitungsquote von über 80%."}, "highlights": [{"en": "Custom YOLO models: trained object-detection models for QR-code extraction on Swiss QR-invoices and for receipt segmentation ahead of OCR.", "de": "Eigene YOLO-Modelle: trainierte Objekterkennungsmodelle zur QR-Code-Extraktion auf Schweizer QR-Rechnungen sowie zur Belegsegmentierung vor dem OCR-Schritt."}, {"en": "Multi-stage extraction pipeline: OCR → HTML table reconstruction → LLM prompt engineering to extract structured booking data from unstructured documents.", "de": "Mehrstufige Extraktions-Pipeline: OCR → HTML-Tabellenrekonstruktion → LLM-Prompt-Engineering zur Extraktion strukturierter Buchungsdaten aus unstrukturierten Dokumenten."}, {"en": "Semantic account classification: text embeddings matching accounts based on historical bookings — context-aware, self-learning classification.", "de": "Semantische Kontenklassifikation: Text-Embeddings zur Kontenzuordnung basierend auf historischen Buchungen — kontextsensitiv und selbstlernend."}, {"en": "Result: over 80% automation of manual data entry, significantly reducing workload for Swiss SMEs and fiduciaries.", "de": "Ergebnis: über 80% Automatisierung der manuellen Dateneingabe — deutliche Entlastung für Schweizer KMU und Treuhänder."}], "skills": ["Python", "YOLO", "OCR", "LLM / RAG", "Prompt Engineering", "Text Embeddings", "Transfer Learning", "Data Engineering", "Computer Vision"]},
+    {"id": "bob-finance", "title": {"en": "Bob Finance — Installment Processing & Data Platform", "de": "Bob Finance — Ratenverarbeitung & Datenplattform"}, "org": "Bob Finance AG · Valdon Mesh GmbH", "periodLabel": {"en": "January 2021 – January 2024 (3 years)", "de": "Januar 2021 – Januar 2024 (3 Jahre)"}, "description": {"en": "Designed and implemented a scalable monthly installment-processing pipeline for Bob Finance, a Swiss consumer-lending provider, and led a major core-banking platform migration.", "de": "Entwurf und Umsetzung einer skalierbaren monatlichen Ratenverarbeitungs-Pipeline für Bob Finance, einen Schweizer Konsumkreditanbieter, sowie Leitung einer umfangreichen Kernbanken-Migration."}, "highlights": [{"en": "Payment pipeline: SFTP-based ingestion of high-volume payment data, streamed into the core bookkeeping system with full reconciliation.", "de": "Zahlungs-Pipeline: SFTP-basierte Erfassung grosser Zahlungsvolumen, mit vollständigem Abgleich in das Kern-Buchhaltungssystem gestreamt."}, {"en": "Data warehouse: designed and built a lightweight warehouse for analytics and reporting.", "de": "Data Warehouse: Konzeption und Aufbau eines schlanken Warehouses für Analytics und Reporting."}, {"en": "Airflow automation: multiple Apache Airflow DAGs for cross-system data integration and automated Excel reporting to internal and external stakeholders.", "de": "Airflow-Automatisierung: mehrere Apache-Airflow-DAGs für systemübergreifende Datenintegration und automatisiertes Excel-Reporting für interne und externe Stakeholder."}, {"en": "Oracle → Mambu migration: led the full legacy data migration, ensuring data integrity and a zero-disruption go-live.", "de": "Migration Oracle → Mambu: Leitung der vollständigen Altdatenmigration mit gesicherter Datenintegrität und störungsfreiem Go-live."}], "skills": ["Python", "Apache Airflow", "Jupyter", "Oracle DB", "Mambu", "C#", "SFTP / ETL", "Microsoft Excel"]},
+    {"id": "creditshelf", "title": {"en": "Creditshelf — B2B Lending Risk Analytics Platform", "de": "Creditshelf — Risikoanalyse-Plattform für B2B-Kreditvergabe"}, "org": "Creditshelf AG · Valdon Mesh GmbH", "periodLabel": {"en": "October 2018 – December 2020 (2 years 3 months)", "de": "Oktober 2018 – Dezember 2020 (2 Jahre 3 Monate)"}, "description": {"en": "Built a working-capital assessment and risk-analytics platform for a B2B lending marketplace, enabling automated credit decisions and transparent portfolio monitoring for external capital providers — supporting SME borrowers.", "de": "Aufbau einer Working-Capital-Bewertungs- und Risikoanalyse-Plattform für einen B2B-Kreditmarktplatz — mit automatisierten Kreditentscheiden und transparentem Portfolio-Monitoring für externe Kapitalgeber, zugunsten von KMU-Kreditnehmern."}, "highlights": [{"en": "Risk assessment tool (Java): extracts financial data from balance-sheet PDFs and computes 100+ risk metrics, presented via a traffic-light scoring system.", "de": "Risikobewertungstool (Java): extrahiert Finanzdaten aus Bilanz-PDFs und berechnet über 100 Risikokennzahlen, dargestellt über ein Ampel-Scoring."}, {"en": "Tableau dashboard: automated partner loan-portfolio monitoring providing real-time transparency for capital providers.", "de": "Tableau-Dashboard: automatisiertes Monitoring des Partner-Kreditportfolios mit Echtzeit-Transparenz für Kapitalgeber."}, {"en": "Graph data model: mapped company–individual–location relationships to identify ownership structures and risk cycles.", "de": "Graph-Datenmodell: Abbildung von Unternehmens-Personen-Standort-Beziehungen zur Identifikation von Eigentümerstrukturen und Risikokreisen."}, {"en": "Production deployment: client-deduplication component successfully deployed across heterogeneous data sources.", "de": "Produktivbetrieb: Client-Deduplizierungskomponente erfolgreich über heterogene Datenquellen hinweg im Einsatz."}], "skills": ["Java", "Tableau", "Graph Modeling", "PDF Extraction", "Risk Metrics", "Python"]},
+    {"id": "swissquant-portfolio", "title": {"en": "Quantitative Portfolio Optimization & Goal-Based Investing", "de": "Quantitative Portfoliooptimierung & zielbasiertes Investieren"}, "org": "swissQuant Group AG / Private Wealth Technologies", "periodLabel": {"en": "August 2015 – September 2018 (3+ years)", "de": "August 2015 – September 2018 (3+ Jahre)"}, "description": {"en": "Developed a custom Markowitz-based portfolio-optimization engine deeply integrated with the Avaloq core-banking platform, bridging quantitative analysis with personalised wealth management.", "de": "Entwicklung einer massgeschneiderten Markowitz-basierten Portfoliooptimierungs-Engine mit tiefer Integration in die Avaloq-Kernbankenplattform — verbindet quantitative Analyse mit personalisiertem Wealth Management."}, "highlights": [{"en": "Optimization engine: custom optimizer with complex constraint handling for thematic and ESG-aligned investing strategies.", "de": "Optimierungs-Engine: massgeschneiderter Optimierer mit komplexer Constraint-Verarbeitung für thematische und ESG-orientierte Anlagestrategien."}, {"en": "Risk & performance analytics: real-time historical stress-testing with CVaR, VaR, and annual performance simulation modules.", "de": "Risiko- & Performance-Analytics: historische Echtzeit-Stresstests mit CVaR-, VaR- und Jahresperformance-Simulationsmodulen."}, {"en": "Predictive modeling: Student-t distribution models for performance projections and scenario analysis.", "de": "Predictive Modeling: Student-t-Verteilungsmodelle für Performance-Projektionen und Szenarioanalysen."}, {"en": "Goal-based lifecycle optimizer: dynamic investment-strategy fitting for long-term milestones such as retirement or property purchase.", "de": "Zielbasierter Lifecycle-Optimierer: dynamische Anlagestrategie-Anpassung für langfristige Ziele wie Pensionierung oder Immobilienerwerb."}], "skills": ["Java", "Avaloq", "Quantitative Finance", "Portfolio Theory", "CVaR / VaR", "Linear Algebra", "Risk Management"]},
+    {"id": "danfoss", "title": {"en": "Danfoss BOM Optimizer", "de": "Danfoss BOM-Optimierer"}, "org": "Danfoss A/S · Valdon Mesh GmbH", "periodLabel": {"en": "February 2021 – April 2021 (3 months)", "de": "Februar 2021 – April 2021 (3 Monate)"}, "description": {"en": "Built a Python tool to consolidate and analyse heterogeneous Bill-of-Materials data from multiple international suppliers, enabling cost-optimised procurement decisions for an industrial manufacturer — outside the banking sector.", "de": "Python-Tool zur Konsolidierung und Analyse heterogener Stücklisten (BOM) mehrerer internationaler Lieferanten entwickelt — ermöglichte kostenoptimierte Beschaffungsentscheidungen für einen Industriehersteller ausserhalb des Bankensektors."}, "highlights": [{"en": "Data normalisation: resolved inconsistent naming and descriptions across suppliers from different countries.", "de": "Datennormalisierung: Bereinigung uneinheitlicher Bezeichnungen und Beschreibungen über Lieferanten aus verschiedenen Ländern hinweg."}, {"en": "Cost optimisation: identified the most cost-effective components across heterogeneous sources.", "de": "Kostenoptimierung: Identifikation der kosteneffizientesten Komponenten über heterogene Datenquellen hinweg."}, {"en": "Recognition: featured in Danfoss's internal news for the business impact delivered.", "de": "Anerkennung: aufgrund der erzielten Wirkung in den internen Danfoss-News vorgestellt."}], "skills": ["Python", "Data Normalisation", "Microsoft Excel", "BOM Analysis"]},
+    {"id": "banking-treasury", "title": {"en": "Banking Consultant — Treasury & Securities Processing", "de": "Banking Consultant — Treasury & Wertschriftenabwicklung"}, "org": "Multiple Swiss & Austrian Financial Institutions", "periodLabel": {"en": "March 2000 – June 2012 (12+ years)", "de": "März 2000 – Juni 2012 (12+ Jahre)"}, "description": {"en": "Led and contributed to a broad range of banking-platform transformation projects across Swiss and Austrian financial institutions, covering treasury, securities processing, and back-office systems — Avaloq, GEOS, SWIFT, and Kondor+.", "de": "Leitung und Mitwirkung bei zahlreichen Transformationsprojekten für Banking-Plattformen bei Schweizer und österreichischen Finanzinstituten — Treasury, Wertschriftenabwicklung und Backoffice-Systeme wie Avaloq, GEOS, SWIFT und Kondor+."}, "highlights": [{"en": "Treasury & derivatives: OTC IRS, FX, FX options, bonds, stocks, and warrants — full lifecycle from requirements to production.", "de": "Treasury & Derivate: OTC-IRS, FX, FX-Optionen, Anleihen, Aktien und Warrants — vollständiger Lifecycle von der Anforderung bis zur Produktion."}, {"en": "Platform expertise: Avaloq implementations, GEOS securities management, SWIFT / Kondor+ interface development.", "de": "Plattform-Expertise: Avaloq-Implementierungen, GEOS-Wertschriftenverwaltung, SWIFT-/Kondor+-Schnittstellenentwicklung."}, {"en": "Technical delivery: interface development, automated testing, data migration, and process modelling.", "de": "Technische Umsetzung: Schnittstellenentwicklung, automatisiertes Testen, Datenmigration und Prozessmodellierung."}, {"en": "Key clients: Raiffeisen Switzerland, Raiffeisen Landesbank Vorarlberg, RO+e GmbH, and several Swiss cantonal banks.", "de": "Wichtige Kunden: Raiffeisen Schweiz, Raiffeisen Landesbank Vorarlberg, RO+e GmbH sowie mehrere Schweizer Kantonalbanken."}], "skills": ["Avaloq", "GEOS", "SWIFT", "Kondor+", "OTC Derivatives", "Oracle DB", "Business Analysis", "Test Management"]}
+  ];
+  (function renderProjects(){
+    const grid = document.getElementById('project-grid');
+    // "Lead: rest" -> "<strong>Lead:</strong> rest"
+    function boldLead(str){ return str.replace(/^([^:]{1,60}):/, '<strong>$1:</strong>'); }
+    function el(tag, cls, key){
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (key) n.setAttribute('data-i18n', key);
+      return n;
+    }
+    PROJECTS.forEach(function(p){
+      const k = 'projects.' + p.id + '.';
+      I18N[k + 'title'] = p.title;
+      I18N[k + 'period'] = p.periodLabel;
+      I18N[k + 'desc'] = p.description;
+
+      const card = el('article', 'card project-card reveal');
+      const meta = el('div', 'project-meta');
+      const org = el('span', 'project-org');
+      org.textContent = p.org;
+      meta.append(org, el('span', 'project-period', k + 'period'));
+      card.append(meta, el('h3', null, k + 'title'), el('p', null, k + 'desc'));
+
+      const ul = el('ul', 'project-highlights');
+      p.highlights.forEach(function(h, i){
+        I18N[k + 'hl' + i] = {en: boldLead(h.en), de: boldLead(h.de)};
+        ul.append(el('li', null, k + 'hl' + i));
+      });
+      card.append(ul);
+
+      const tags = el('div', 'tag-row');
+      p.skills.forEach(function(s){
+        const t = el('span', 'tag');
+        t.textContent = s;
+        tags.append(t);
+      });
+      card.append(tags);
+      grid.append(card);
+    });
+  })();
 
   // ---------------------------------------------------------------
   // Mobile nav
