@@ -21,7 +21,7 @@ The script has a few cooperating pieces that you must keep in sync when editing 
   - Any new visible text needs a `data-i18n` key **and** an entry with both `en` and `de` in `I18N`. The English text in the markup is only the pre-JS fallback.
   - Values are inserted as HTML, so entities like `&amp;` are written escaped in the strings.
   - Language choice persists in `localStorage['bait-lang']`; default is derived from `navigator.language`.
-- **Projects (`#projects`)** — the only data-driven section. Cards are generated at load from the `PROJECTS` array (mirrored from the projects section of https://kic.github.io); `renderProjects()` registers each text field as an `I18N` key `projects.<id>.*` and must run before the scroll-reveal observer is set up. Edit the array, not the markup.
+- **Projects (`#projects`)** — the only data-driven section. Cards are generated at load from the `PROJECTS` array; `renderProjects()` registers each text field (incl. `org`) as an `I18N` key `projects.<id>.*` and must run before the scroll-reveal observer is set up. Edit the array, not the markup. Client names are deliberately anonymised (generic descriptors, neutral `id`s): do not re-sync from kic.github.io, which still lists real names. The first two entries (garage platform, AI-CAD proof of concept) are own developments written for this site.
 - **Contact form** — no backend. Submit builds a `mailto:` to `CONFIG.contactEmail` with a prefilled subject/body. The topic `<select>` options reuse the `services.card*.title` i18n keys.
 - **Scroll reveal** — elements with class `reveal` get `in-view` added once via `IntersectionObserver`.
 - **Mobile nav** — `#burger-btn` toggles `.open` on `#mobile-panel`.
