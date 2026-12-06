@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BAIT — AI Business Consulting &amp; Agentic Software Development</title>
 <meta name="description" content="BAIT: AI business consulting, agentic software development and AI-backed rapid prototyping, grounded in two decades of banking and IT engineering experience.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070b14'/%3E%3Ccircle cx='9' cy='16' r='2.6' fill='%237c9eff'/%3E%3Ccircle cx='23' cy='9' r='2.6' fill='%2322d3c6'/%3E%3Ccircle cx='23' cy='23' r='2.6' fill='%2322d3c6'/%3E%3Cpath d='M9 16 23 9M9 16 23 23' stroke='%237c9eff' stroke-width='1.4' opacity='.8'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070b14'/%3E%3Ccircle cx='9' cy='16' r='2.6' fill='%237c9eff'/%3E%3Ccircle cx='23' cy='9' r='2.6' fill='%2322d3c6'/%3E%3Ccircle cx='23' cy='23' r='2.6' fill='%2322d3c6'/%3E%3Cpath d='M9 16 23 9M9 16 23 23' stroke='%237c9eff' stroke-width='1.4' opacity='.8'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#070b14">
 <style>
   :root{
     --bg:#070b14;
@@ -186,8 +190,38 @@
   .insight-link svg{width:14px;height:14px;stroke:var(--accent-2);fill:none;stroke-width:2;transition:transform .15s;}
   .insight-link:hover svg{transform:translate(2px,-2px);}
 
+  /* ---------- Projects ---------- */
+  .projects{padding:80px 0;background:var(--bg-alt);border-top:1px solid var(--border);}
+  .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  @media (max-width:900px){.project-grid{grid-template-columns:1fr;}}
+  .project-card{display:flex;flex-direction:column;transition:border-color .2s, transform .2s;}
+  .project-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .project-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin-bottom:12px;}
+  .project-org{font-size:.78rem;font-weight:700;color:var(--accent-2);text-transform:uppercase;letter-spacing:.06em;}
+  .project-period{font-size:.8rem;font-weight:600;color:var(--muted-2);}
+  .project-card h3{font-size:1.12rem;}
+  .project-card > p{font-size:.92rem;}
+  .project-highlights{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;flex:1;}
+  .project-highlights li{position:relative;padding-left:18px;font-size:.88rem;color:var(--muted);line-height:1.55;}
+  .project-highlights li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gradient);}
+  .project-highlights strong{color:var(--text);font-weight:700;}
+  .project-card .tag-row{margin-top:20px;}
+  @media (min-width:901px){.project-grid > .project-card:last-child:nth-child(odd){grid-column:1 / -1;}}
+  .project-more{margin-top:22px;}
+  .project-more summary{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 28px;
+    font-weight:700;font-size:1.02rem;color:var(--text);transition:border-color .2s;
+  }
+  .project-more summary::-webkit-details-marker{display:none;}
+  .project-more summary:hover,.project-more[open] summary{border-color:var(--accent);}
+  .project-more summary small{display:block;font-weight:500;font-size:.85rem;color:var(--muted);margin-top:4px;}
+  .project-more summary svg{width:20px;height:20px;flex-shrink:0;stroke:var(--accent-2);fill:none;stroke-width:2;transition:transform .2s;}
+  .project-more[open] summary svg{transform:rotate(180deg);}
+  .project-more .project-grid{margin-top:22px;}
+
   /* ---------- Contact ---------- */
-  .contact{padding:80px 0;background:var(--bg-alt);border-top:1px solid var(--border);}
+  .contact{padding:80px 0;border-top:1px solid var(--border);}
   .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start;}
   @media (max-width:900px){.contact-grid{grid-template-columns:1fr;}}
   .book-card{display:flex;flex-direction:column;gap:14px;}
@@ -205,9 +239,9 @@
   .form-note{font-size:.78rem;color:var(--muted-2);margin-top:10px;}
 
   /* ---------- Footer ---------- */
-  footer{padding:48px 0 30px;border-top:1px solid var(--border);}
-  .footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:28px;}
-  .footer-nav{display:flex;gap:22px;flex-wrap:wrap;list-style:none;padding:0;margin:0;}
+  footer{padding:48px 0 30px;background:var(--bg-alt);border-top:1px solid var(--border);}
+  .footer-top{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:16px;}
+  .footer-nav{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:flex-end;align-self:flex-end;list-style:none;padding:0;margin:0;}
   .footer-nav a{text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:600;background:none;border:none;cursor:pointer;font-family:inherit;padding:0;}
   .footer-nav a:hover{color:var(--accent-2);}
   .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted-2);font-size:.8rem;border-top:1px solid var(--border);padding-top:20px;}
@@ -237,6 +271,7 @@
       <li><a href="#services" data-i18n="nav.services">Services</a></li>
       <li><a href="#about" data-i18n="nav.about">About</a></li>
       <li><a href="#insights" data-i18n="nav.insights">Insights</a></li>
+      <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
       <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
     <div class="nav-right">
@@ -254,6 +289,7 @@
     <a href="#services" data-i18n="nav.services">Services</a>
     <a href="#about" data-i18n="nav.about">About</a>
     <a href="#insights" data-i18n="nav.insights">Insights</a>
+    <a href="#projects" data-i18n="nav.projects">Projects</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
     <a href="#contact" class="btn btn-primary" data-i18n="nav.cta">Book a call</a>
   </div>
@@ -420,6 +456,29 @@
     </div>
   </section>
 
+  <!-- ================= PROJECTS ================= -->
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" data-i18n="projects.eyebrow">Projects</div>
+        <h2 data-i18n="projects.title">Selected projects</h2>
+        <p data-i18n="projects.lead">A selection of engagements across fintech, banking and industry — from AI-powered automation to core-banking migrations.</p>
+      </div>
+      <!-- Cards are rendered from PROJECTS in the script below -->
+      <div class="project-grid" id="project-grid"></div>
+      <details class="project-more">
+        <summary>
+          <span>
+            <span data-i18n="projects.more_title">Classical ML, statistics &amp; data engineering</span>
+            <small data-i18n="projects.more_sub">Earlier projects in quantitative modelling, risk analytics and banking platforms</small>
+          </span>
+          <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="project-grid" id="project-grid-more"></div>
+      </details>
+    </div>
+  </section>
+
   <!-- ================= CONTACT ================= -->
   <section class="contact" id="contact">
     <div class="wrap">
@@ -434,7 +493,7 @@
           <h3 data-i18n="contact.book_title">Book a call</h3>
           <p data-i18n="contact.book_desc">Pick a slot that works for you — 30 minutes, no obligation.</p>
           <a id="calendly-link" class="btn btn-primary btn-block" href="#" target="_blank" rel="noopener" data-i18n="contact.book_button">Open calendar</a>
-          <p class="form-note" data-i18n="contact.book_note">Calendar link will be added shortly — use the message form in the meantime.</p>
+          <p class="form-note" data-i18n="contact.book_note">Opens Calendly in a new tab.</p>
         </div>
 
         <form class="card reveal" id="booking-form">
@@ -487,6 +546,7 @@
         <li><a href="#services" data-i18n="nav.services">Services</a></li>
         <li><a href="#about" data-i18n="nav.about">About</a></li>
         <li><a href="#insights" data-i18n="nav.insights">Insights</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         <li><a href="https://ch.linkedin.com/in/christiankindler" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="javascript:void(0)" onclick="document.getElementById('impressum-dialog').showModal()" data-i18n="footer.impressum">Impressum</a></li>
@@ -518,10 +578,9 @@
 
 <script>
   // ---------------------------------------------------------------
-  // CONFIG — fill in real values before launch.
+  // CONFIG
   // ---------------------------------------------------------------
   const CONFIG = {
-    // TODO: replace with the real scheduling link (Calendly, Cal.com, ...)
     calendlyUrl: "https://calendly.com/office-bait-consult/30min",
     contactEmail: "office.bait.consult@gmail.com",
     impressum: {
@@ -540,6 +599,7 @@
     "nav.services": {en:"Services", de:"Leistungen"},
     "nav.about": {en:"About", de:"Über mich"},
     "nav.insights": {en:"Insights", de:"Insights"},
+    "nav.projects": {en:"Projects", de:"Projekte"},
     "nav.contact": {en:"Contact", de:"Kontakt"},
     "nav.cta": {en:"Book a call", de:"Termin buchen"},
 
@@ -589,13 +649,18 @@
     "insights.post3.title": {en:"The Hybrid Thinker Has the Edge", de:"Der hybride Denker hat den Vorteil"},
     "insights.post3.teaser": {en:"The biggest leverage from AI in software engineering right now belongs neither to pure developers nor pure business analysts — but to those who connect both.", de:"Den größten Hebel durch AI im Software Engineering haben aktuell weder reine Entwickler noch reine Business-Analysten – sondern jene, die beides verbinden."},
 
+    "projects.eyebrow": {en:"Projects", de:"Projekte"},
+    "projects.title": {en:"Selected projects", de:"Ausgewählte Projekte"},
+    "projects.lead": {en:"A selection of engagements across fintech, banking and industry — from AI-powered automation to core-banking migrations.", de:"Eine Auswahl von Mandaten aus Fintech, Banking und Industrie – von AI-gestützter Automatisierung bis zu Kernbanken-Migrationen."},
+    "projects.more_title": {en:"Classical ML, statistics &amp; data engineering", de:"Klassisches ML, Statistik &amp; Data Engineering"},
+    "projects.more_sub": {en:"Earlier engagements as an embedded consultant in client and partner teams — quantitative modelling, risk analytics and banking platforms", de:"Frühere Einsätze als eingebundener Berater in Kunden- und Partnerteams — quantitative Modellierung, Risikoanalytik und Banking-Plattformen"},
     "contact.eyebrow": {en:"Contact", de:"Kontakt"},
     "contact.title": {en:"Let's talk about what AI can actually do for you.", de:"Sprechen wir darüber, was AI für Sie wirklich leisten kann."},
     "contact.lead": {en:"Book a short introductory call directly, or send a message and I'll get back to you.", de:"Buchen Sie direkt ein kurzes Erstgespräch oder schreiben Sie mir – ich melde mich zeitnah."},
     "contact.book_title": {en:"Book a call", de:"Termin buchen"},
     "contact.book_desc": {en:"Pick a slot that works for you — 30 minutes, no obligation.", de:"Wählen Sie einen passenden Termin – 30 Minuten, unverbindlich."},
     "contact.book_button": {en:"Open calendar", de:"Kalender öffnen"},
-    "contact.book_note": {en:"Calendar link will be added shortly — use the message form in the meantime.", de:"Der Kalender-Link folgt in Kürze – nutzen Sie in der Zwischenzeit das Kontaktformular."},
+    "contact.book_note": {en:"Opens Calendly in a new tab.", de:"Öffnet Calendly in einem neuen Tab."},
     "contact.label_name": {en:"Name", de:"Name"},
     "contact.label_email": {en:"Email", de:"E-Mail"},
     "contact.label_company": {en:"Company (optional)", de:"Unternehmen (optional)"},
@@ -614,7 +679,6 @@
     "impressum.uid": {en:"UID / Commercial Register No.", de:"UID / Handelsregister-Nr."},
     "impressum.represented": {en:"Represented by", de:"Vertreten durch"},
     "impressum.contact": {en:"Contact", de:"Kontakt"},
-    "impressum.placeholder_note": {en:"Placeholder — replace with the registered company details before publishing.", de:"Platzhalter – vor Veröffentlichung durch die tatsächlichen Handelsregisterdaten ersetzen."},
     "impressum.close": {en:"Close", de:"Schliessen"}
   };
 
@@ -640,6 +704,64 @@
   document.getElementById('imp-rep').textContent = CONFIG.impressum.represented;
   document.getElementById('imp-email').textContent = CONFIG.contactEmail;
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------------------------------------------------------------
+  // Projects — client names are intentionally anonymised; keep them generic.
+  // Text fields are registered as I18N keys (projects.<id>.*) so setLang
+  // translates them like the rest of the page.
+  // ---------------------------------------------------------------
+  const PROJECTS = [
+    {"id": "garage-platform", "title": {"en": "Garage Management Platform — Built with Agentic Coding", "de": "Garage-Management-Plattform — entwickelt mit Agentic Coding"}, "org": {"en": "BAIT Consult AG", "de": "BAIT Consult AG"}, "periodLabel": {"en": "October 2026 – present", "de": "Oktober 2026 – heute"}, "description": {"en": "A multi-tenant management system for Swiss car garages, developed entirely with agentic coding: Claude Code writes the implementation, while BAIT sets the direction through a living specification and reviews every change by hand. An in-house development that is being built out into a service offering.", "de": "Ein mandantenfähiges Management-System für Schweizer Autogaragen, vollständig mit Agentic Coding entwickelt: Claude Code schreibt die Implementierung, BAIT steuert die Entwicklung über eine lebende Spezifikation und prüft jede Änderung manuell. Eine Eigenentwicklung, die zu einem Dienstleistungsangebot ausgebaut wird."}, "highlights": [{"en": "Agentic workflow: Claude Code implements; BAIT writes the specification and plans, steers the architecture and manually reviews every change before it is merged.", "de": "Agentischer Workflow: Claude Code implementiert; BAIT schreibt Spezifikation und Pläne, steuert die Architektur und prüft jede Änderung manuell, bevor sie gemergt wird."}, {"en": "Guardrails for the agent: a human-readable specification, project rules, persistent memory and stack-specific skills keep the agent consistent; type checking, linting and automated tests act as quality gates.", "de": "Leitplanken für den Agenten: eine menschenlesbare Spezifikation, Projektregeln, persistentes Gedächtnis und stack-spezifische Skills halten den Agenten konsistent; Typprüfung, Linting und automatisierte Tests dienen als Quality Gates."}, {"en": "Multi-tenant architecture: one PostgreSQL schema per garage, the tenant resolved by host name, with encrypted per-tenant API keys.", "de": "Mandantenfähige Architektur: ein PostgreSQL-Schema pro Garage, Mandant über den Hostnamen aufgelöst, mit verschlüsselten API-Schlüsseln pro Mandant."}, {"en": "AI-assisted data capture: OCR of the Swiss vehicle registration document pre-fills vehicle records, complemented by a VIN lookup and a Telegram bot as an additional intake channel.", "de": "AI-gestützte Datenerfassung: OCR des Schweizer Fahrzeugausweises füllt Fahrzeugdaten vor, ergänzt durch eine VIN-Abfrage und einen Telegram-Bot als zusätzlichen Erfassungskanal."}, {"en": "Tested and shippable: pytest, vitest and Playwright end-to-end tests plus ruff, pyright and svelte-check as gates; Docker images are built and published by CI.", "de": "Getestet und auslieferbar: pytest, vitest und Playwright-End-to-End-Tests sowie ruff, pyright und svelte-check als Gates; Docker-Images werden per CI gebaut und veröffentlicht."}], "skills": ["Claude Code", "Agentic Coding", "Python / Django", "Svelte 5", "PostgreSQL", "Multi-Tenancy", "OCR / LLM", "Playwright", "Docker / CI"]},
+    {"id": "ai-cad-furniture", "title": {"en": "AI-Generated CAD for Functional Art Furniture", "de": "AI-generierte CAD-Modelle für funktionale Kunstmöbel"}, "org": {"en": "BAIT Consult AG", "de": "BAIT Consult AG"}, "periodLabel": {"en": "Proof of concept", "de": "Proof of Concept"}, "description": {"en": "A proof of concept exploring how AI can generate complex, 3D-printable CAD models for functional art furniture — from a design idea to geometry that is ready for the printer.", "de": "Ein Proof of Concept, der untersucht, wie AI komplexe, 3D-druckbare CAD-Modelle für funktionale Kunstmöbel erzeugen kann — von der Designidee bis zur druckfertigen Geometrie."}, "highlights": [{"en": "Design to geometry: an AI-driven workflow turns a design brief into complex CAD geometry instead of modelling every surface by hand.", "de": "Von der Idee zur Geometrie: ein AI-gestützter Workflow wandelt ein Design-Briefing in komplexe CAD-Geometrie um, statt jede Fläche von Hand zu modellieren."}, {"en": "Printability as a requirement: the goal is geometry that can be 3D-printed directly, not just visually plausible renderings.", "de": "Druckbarkeit als Anforderung: Ziel ist Geometrie, die sich direkt 3D-drucken lässt, nicht nur optisch plausible Renderings."}, {"en": "Functional art: combining expressive, sculptural forms with real furniture function — the proof of concept tests whether this is achievable with AI-generated geometry.", "de": "Funktionale Kunst: ausdrucksstarke, skulpturale Formen verbunden mit echter Möbelfunktion — der Proof of Concept prüft, ob das mit AI-generierter Geometrie machbar ist."}, {"en": "Agentic approach: the AI does the heavy lifting while BAIT reviews and steers the results — the same method as in its software projects.", "de": "Agentischer Ansatz: die AI übernimmt die Fleissarbeit, BAIT prüft und steuert die Ergebnisse — dieselbe Methode wie in den Softwareprojekten."}], "skills": ["Generative AI", "Agentic Coding", "Parametric CAD", "3D Printing", "Prompt Engineering"]},
+    {"id": "vektor", "title": {"en": "Vektor — Fiduciary Accounting Automation Platform", "de": "Vektor — Automatisierungsplattform für die Treuhandbuchhaltung"}, "org": {"en": "Swiss fiduciary & accounting services provider", "de": "Schweizer Treuhand- & Buchhaltungsdienstleister"}, "periodLabel": {"en": "March 2024 – February 2026 (2 years)", "de": "März 2024 – Februar 2026 (2 Jahre)"}, "description": {"en": "End-to-end design and development of an AI-powered backend that automates accounting for Swiss fiduciaries. The platform ingests financial documents — receipts, invoices, QR-bills — and generates correct accounting entries automatically, reaching a fully automated processing rate of over 80%.", "de": "Konzeption und Entwicklung eines KI-gestützten Backends zur Automatisierung der Buchhaltung für Schweizer Treuhandunternehmen. Die Plattform verarbeitet Finanzdokumente — Belege, Rechnungen, QR-Rechnungen — und erstellt automatisch korrekte Buchungssätze, mit einer vollautomatisierten Verarbeitungsquote von über 80%."}, "highlights": [{"en": "Custom YOLO models: trained object-detection models for QR-code extraction on Swiss QR-invoices and for receipt segmentation ahead of OCR.", "de": "Eigene YOLO-Modelle: trainierte Objekterkennungsmodelle zur QR-Code-Extraktion auf Schweizer QR-Rechnungen sowie zur Belegsegmentierung vor dem OCR-Schritt."}, {"en": "Multi-stage extraction pipeline: OCR → HTML table reconstruction → LLM prompt engineering to extract structured booking data from unstructured documents.", "de": "Mehrstufige Extraktions-Pipeline: OCR → HTML-Tabellenrekonstruktion → LLM-Prompt-Engineering zur Extraktion strukturierter Buchungsdaten aus unstrukturierten Dokumenten."}, {"en": "Semantic account classification: text embeddings matching accounts based on historical bookings — context-aware, self-learning classification.", "de": "Semantische Kontenklassifikation: Text-Embeddings zur Kontenzuordnung basierend auf historischen Buchungen — kontextsensitiv und selbstlernend."}, {"en": "Result: over 80% automation of manual data entry, significantly reducing workload for Swiss SMEs and fiduciaries.", "de": "Ergebnis: über 80% Automatisierung der manuellen Dateneingabe — deutliche Entlastung für Schweizer KMU und Treuhänder."}], "skills": ["Python", "YOLO", "OCR", "LLM / RAG", "Prompt Engineering", "Text Embeddings", "Transfer Learning", "Data Engineering", "Computer Vision"]},
+    {"id": "installment-platform", "title": {"en": "Installment Processing & Data Platform", "de": "Ratenverarbeitung & Datenplattform"}, "org": {"en": "Swiss consumer-credit specialist", "de": "Schweizer Konsumkredit-Spezialist"}, "periodLabel": {"en": "January 2021 – January 2024 (3 years)", "de": "Januar 2021 – Januar 2024 (3 Jahre)"}, "description": {"en": "Embedded in the engineering team of a Swiss consumer-lending provider, contributed to the design and implementation of a scalable monthly installment-processing pipeline and led the data side of a major core-banking platform migration.", "de": "Als Teil des Engineering-Teams eines Schweizer Konsumkreditanbieters an Entwurf und Umsetzung einer skalierbaren monatlichen Ratenverarbeitungs-Pipeline beteiligt und die Datenseite einer umfangreichen Kernbanken-Migration geleitet."}, "highlights": [{"en": "Payment pipeline: SFTP-based ingestion of high-volume payment data, streamed into the core bookkeeping system with full reconciliation.", "de": "Zahlungs-Pipeline: SFTP-basierte Erfassung grosser Zahlungsvolumen, mit vollständigem Abgleich in das Kern-Buchhaltungssystem gestreamt."}, {"en": "Data warehouse: contributed to the design and build of a lightweight warehouse for analytics and reporting.", "de": "Data Warehouse: Mitwirkung an Konzeption und Aufbau eines schlanken Warehouses für Analytics und Reporting."}, {"en": "Airflow automation: multiple Apache Airflow DAGs for cross-system data integration and automated Excel reporting to internal and external stakeholders.", "de": "Airflow-Automatisierung: mehrere Apache-Airflow-DAGs für systemübergreifende Datenintegration und automatisiertes Excel-Reporting für interne und externe Stakeholder."}, {"en": "Oracle → Mambu migration: led the legacy data migration within the project team, ensuring data integrity and a zero-disruption go-live.", "de": "Migration Oracle → Mambu: Leitung der Altdatenmigration im Projektteam mit gesicherter Datenintegrität und störungsfreiem Go-live."}], "skills": ["Python", "Apache Airflow", "Jupyter", "Oracle DB", "Mambu", "C#", "SFTP / ETL", "Microsoft Excel"]},
+    {"id": "lending-risk-platform", "title": {"en": "B2B Lending Risk Analytics Platform", "de": "Risikoanalyse-Plattform für B2B-Kreditvergabe"}, "org": {"en": "Digital B2B lending marketplace", "de": "Digitaler B2B-Kreditmarktplatz"}, "periodLabel": {"en": "October 2018 – December 2020 (2 years 3 months)", "de": "Oktober 2018 – Dezember 2020 (2 Jahre 3 Monate)"}, "description": {"en": "Contributed to a working-capital assessment and risk-analytics platform as part of the delivery team of a B2B lending marketplace, enabling automated credit decisions and transparent portfolio monitoring for external capital providers — supporting SME borrowers.", "de": "Als Teil des Delivery-Teams eines B2B-Kreditmarktplatzes an einer Working-Capital-Bewertungs- und Risikoanalyse-Plattform mitgewirkt — mit automatisierten Kreditentscheiden und transparentem Portfolio-Monitoring für externe Kapitalgeber, zugunsten von KMU-Kreditnehmern."}, "highlights": [{"en": "Risk assessment tool (Java): extracts financial data from balance-sheet PDFs and computes 100+ risk metrics, presented via a traffic-light scoring system.", "de": "Risikobewertungstool (Java): extrahiert Finanzdaten aus Bilanz-PDFs und berechnet über 100 Risikokennzahlen, dargestellt über ein Ampel-Scoring."}, {"en": "Tableau dashboard: automated partner loan-portfolio monitoring providing real-time transparency for capital providers.", "de": "Tableau-Dashboard: automatisiertes Monitoring des Partner-Kreditportfolios mit Echtzeit-Transparenz für Kapitalgeber."}, {"en": "Graph data model: mapped company–individual–location relationships to identify ownership structures and risk cycles.", "de": "Graph-Datenmodell: Abbildung von Unternehmens-Personen-Standort-Beziehungen zur Identifikation von Eigentümerstrukturen und Risikokreisen."}, {"en": "Production deployment: client-deduplication component successfully deployed across heterogeneous data sources.", "de": "Produktivbetrieb: Client-Deduplizierungskomponente erfolgreich über heterogene Datenquellen hinweg im Einsatz."}], "skills": ["Java", "Tableau", "Graph Modeling", "PDF Extraction", "Risk Metrics", "Python"]},
+    {"id": "portfolio-optimization", "title": {"en": "Quantitative Portfolio Optimization & Goal-Based Investing", "de": "Quantitative Portfoliooptimierung & zielbasiertes Investieren"}, "org": {"en": "Swiss wealth-tech & quantitative-finance firm", "de": "Schweizer Wealth-Tech- & Quantitative-Finance-Unternehmen"}, "periodLabel": {"en": "August 2015 – September 2018 (3+ years)", "de": "August 2015 – September 2018 (3+ Jahre)"}, "description": {"en": "Contributed, within a specialist team, to a custom Markowitz-based portfolio-optimization engine deeply integrated with the Avaloq core-banking platform, bridging quantitative analysis with personalised wealth management.", "de": "In einem Spezialistenteam an einer massgeschneiderten Markowitz-basierten Portfoliooptimierungs-Engine mit tiefer Integration in die Avaloq-Kernbankenplattform mitgewirkt — verbindet quantitative Analyse mit personalisiertem Wealth Management."}, "highlights": [{"en": "Optimization engine: custom optimizer with complex constraint handling for thematic and ESG-aligned investing strategies.", "de": "Optimierungs-Engine: massgeschneiderter Optimierer mit komplexer Constraint-Verarbeitung für thematische und ESG-orientierte Anlagestrategien."}, {"en": "Risk & performance analytics: real-time historical stress-testing with CVaR, VaR, and annual performance simulation modules.", "de": "Risiko- & Performance-Analytics: historische Echtzeit-Stresstests mit CVaR-, VaR- und Jahresperformance-Simulationsmodulen."}, {"en": "Predictive modeling: Student-t distribution models for performance projections and scenario analysis.", "de": "Predictive Modeling: Student-t-Verteilungsmodelle für Performance-Projektionen und Szenarioanalysen."}, {"en": "Goal-based lifecycle optimizer: dynamic investment-strategy fitting for long-term milestones such as retirement or property purchase.", "de": "Zielbasierter Lifecycle-Optimierer: dynamische Anlagestrategie-Anpassung für langfristige Ziele wie Pensionierung oder Immobilienerwerb."}], "skills": ["Java", "Avaloq", "Quantitative Finance", "Portfolio Theory", "CVaR / VaR", "Linear Algebra", "Risk Management"]},
+    {"id": "bom-optimizer", "title": {"en": "BOM Optimizer for an Industrial Manufacturer", "de": "BOM-Optimierer für einen Industriehersteller"}, "org": {"en": "International industrial manufacturer", "de": "Internationaler Industriehersteller"}, "periodLabel": {"en": "February 2021 – April 2021 (3 months)", "de": "Februar 2021 – April 2021 (3 Monate)"}, "description": {"en": "As an external consultant, built a Python tool to consolidate and analyse heterogeneous Bill-of-Materials data from multiple international suppliers, enabling cost-optimised procurement decisions for an industrial manufacturer — outside the banking sector.", "de": "Als externer Berater ein Python-Tool zur Konsolidierung und Analyse heterogener Stücklisten (BOM) mehrerer internationaler Lieferanten entwickelt — ermöglichte kostenoptimierte Beschaffungsentscheidungen für einen Industriehersteller ausserhalb des Bankensektors."}, "highlights": [{"en": "Data normalisation: resolved inconsistent naming and descriptions across suppliers from different countries.", "de": "Datennormalisierung: Bereinigung uneinheitlicher Bezeichnungen und Beschreibungen über Lieferanten aus verschiedenen Ländern hinweg."}, {"en": "Cost optimisation: identified the most cost-effective components across heterogeneous sources.", "de": "Kostenoptimierung: Identifikation der kosteneffizientesten Komponenten über heterogene Datenquellen hinweg."}, {"en": "Recognition: featured in the company's internal news for the business impact delivered.", "de": "Anerkennung: aufgrund der erzielten Wirkung in den internen News des Unternehmens vorgestellt."}], "skills": ["Python", "Data Normalisation", "Microsoft Excel", "BOM Analysis"]},
+    {"id": "banking-treasury", "title": {"en": "Banking Consultant — Treasury & Securities Processing", "de": "Banking Consultant — Treasury & Wertschriftenabwicklung"}, "org": {"en": "Swiss cooperative & cantonal banks, Austrian regional bank", "de": "Schweizer Genossenschafts- & Kantonalbanken, österreichische Regionalbank"}, "periodLabel": {"en": "March 2000 – June 2012 (12+ years)", "de": "März 2000 – Juni 2012 (12+ Jahre)"}, "description": {"en": "Contributed to — and in several cases led — a broad range of banking-platform transformation projects across Swiss and Austrian financial institutions, covering treasury, securities processing, and back-office systems — Avaloq, GEOS, SWIFT, and Kondor+.", "de": "Mitwirkung bei — und teils Leitung von — zahlreichen Transformationsprojekten für Banking-Plattformen bei Schweizer und österreichischen Finanzinstituten — Treasury, Wertschriftenabwicklung und Backoffice-Systeme wie Avaloq, GEOS, SWIFT und Kondor+."}, "highlights": [{"en": "Treasury & derivatives: OTC IRS, FX, FX options, bonds, stocks, and warrants — full lifecycle from requirements to production.", "de": "Treasury & Derivate: OTC-IRS, FX, FX-Optionen, Anleihen, Aktien und Warrants — vollständiger Lifecycle von der Anforderung bis zur Produktion."}, {"en": "Platform expertise: Avaloq implementations, GEOS securities management, SWIFT / Kondor+ interface development.", "de": "Plattform-Expertise: Avaloq-Implementierungen, GEOS-Wertschriftenverwaltung, SWIFT-/Kondor+-Schnittstellenentwicklung."}, {"en": "Technical delivery: interface development, automated testing, data migration, and process modelling.", "de": "Technische Umsetzung: Schnittstellenentwicklung, automatisiertes Testen, Datenmigration und Prozessmodellierung."}, {"en": "Key clients: a Swiss cooperative banking group, an Austrian regional bank, a banking-IT service provider and several Swiss cantonal banks.", "de": "Wichtige Kunden: eine Schweizer Genossenschaftsbankengruppe, eine österreichische Regionalbank, ein Banking-IT-Dienstleister sowie mehrere Schweizer Kantonalbanken."}], "skills": ["Avaloq", "GEOS", "SWIFT", "Kondor+", "OTC Derivatives", "Oracle DB", "Business Analysis", "Test Management"]}
+  ];
+  (function renderProjects(){
+    const grid = document.getElementById('project-grid');
+    const gridMore = document.getElementById('project-grid-more');
+    // Everything from this project onwards lives in the collapsed container.
+    const firstCollapsed = PROJECTS.findIndex(function(p){ return p.id === 'installment-platform'; });
+    // "Lead: rest" -> "<strong>Lead:</strong> rest"
+    function boldLead(str){ return str.replace(/^([^:]{1,60}):/, '<strong>$1:</strong>'); }
+    function el(tag, cls, key){
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (key) n.setAttribute('data-i18n', key);
+      return n;
+    }
+    PROJECTS.forEach(function(p, idx){
+      const k = 'projects.' + p.id + '.';
+      I18N[k + 'title'] = p.title;
+      I18N[k + 'org'] = p.org;
+      I18N[k + 'period'] = p.periodLabel;
+      I18N[k + 'desc'] = p.description;
+
+      const card = el('article', 'card project-card reveal');
+      const meta = el('div', 'project-meta');
+      meta.append(el('span', 'project-org', k + 'org'), el('span', 'project-period', k + 'period'));
+      card.append(meta, el('h3', null, k + 'title'), el('p', null, k + 'desc'));
+
+      const ul = el('ul', 'project-highlights');
+      p.highlights.forEach(function(h, i){
+        I18N[k + 'hl' + i] = {en: boldLead(h.en), de: boldLead(h.de)};
+        ul.append(el('li', null, k + 'hl' + i));
+      });
+      card.append(ul);
+
+      const tags = el('div', 'tag-row');
+      p.skills.forEach(function(s){
+        const t = el('span', 'tag');
+        t.textContent = s;
+        tags.append(t);
+      });
+      card.append(tags);
+      (idx >= firstCollapsed ? gridMore : grid).append(card);
+    });
+  })();
 
   // ---------------------------------------------------------------
   // Mobile nav
